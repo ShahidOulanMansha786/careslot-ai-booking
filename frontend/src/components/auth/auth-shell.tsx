@@ -1,11 +1,5 @@
-import { Bot, Clock3, ShieldCheck } from 'lucide-react';
+import { ClippedPhoto } from '@/components/brand/clipped-photo';
 import { Logo } from '@/components/brand/logo';
-
-const points = [
-  { icon: Bot, text: 'Tell the assistant what you need in your own words.' },
-  { icon: Clock3, text: 'See real free times and book in seconds.' },
-  { icon: ShieldCheck, text: 'Nothing is booked until you confirm.' },
-];
 
 export function AuthShell({
   title,
@@ -17,49 +11,44 @@ export function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1fr_minmax(0,560px)]">
-      <aside className="relative hidden overflow-hidden bg-primary-soft lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <Logo />
-        <div className="max-w-md space-y-8">
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-balance">
-            Book your clinic visit as easily as sending a message.
-          </h2>
-          <ul className="space-y-4">
-            {points.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-start gap-3 text-muted-foreground">
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-card text-primary shadow-xs">
-                  <Icon className="size-4" aria-hidden />
-                </span>
-                {text}
-              </li>
-            ))}
-          </ul>
-          <ChatPreview />
+    <div className="grid min-h-dvh bg-desk lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
+      <aside className="ruled relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-12">
+        <div className="double-rule -mx-14 -mt-12 bg-paper px-14 pt-12 pb-5">
+          <Logo />
         </div>
-        <p className="text-xs text-muted-foreground">CareSlot Family Clinic · Open Mon–Sat</p>
+        <div className="grid grid-cols-[1fr_15rem] items-center gap-10 xl:grid-cols-[1fr_18rem]">
+          <div>
+            <p className="font-letterhead text-5xl leading-[1.05] text-letterhead-deep xl:text-6xl">
+              Your visit, on the clinic&apos;s own pad.
+            </p>
+            <p className="font-hand mt-8 max-w-sm text-2xl leading-snug text-ballpoint">
+              Write what you need. Pick a real free time. It&apos;s booked when you confirm.
+            </p>
+          </div>
+          <ClippedPhoto
+            src="/images/doctor-writing.webp"
+            alt="A doctor writes notes on a clipboard"
+            width={1000}
+            height={1253}
+            sizes="18rem"
+            priority
+          />
+        </div>
+        <p className="text-xs text-pencil">
+          Mon–Fri 9 am–5 pm · Sat 10 am–2 pm · Sunday closed · Pakistan time
+        </p>
       </aside>
 
-      <main className="flex min-w-0 flex-col px-4 py-8 sm:px-8 lg:justify-center lg:px-16">
+      <main className="flex min-w-0 flex-col bg-paper px-5 py-10 sm:px-10 lg:justify-center lg:px-16 lg:shadow-[-24px_0_50px_-30px_rgb(10_58_62/0.35)]">
         <div className="mx-auto w-full max-w-sm">
-          <Logo className="mb-10 lg:hidden" />
-          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">{subtitle}</p>
-          <div className="mt-8">{children}</div>
+          <div className="double-rule mb-10 pb-4 lg:hidden">
+            <Logo />
+          </div>
+          <h1 className="font-letterhead text-4xl text-letterhead-deep">{title}</h1>
+          <p className="mt-2 text-pencil">{subtitle}</p>
+          <div className="mt-9">{children}</div>
         </div>
       </main>
-    </div>
-  );
-}
-
-function ChatPreview() {
-  return (
-    <div aria-hidden className="space-y-2 rounded-xl border bg-card p-4 text-sm shadow-sm">
-      <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-primary-foreground">
-        I need a dental cleaning next Tuesday afternoon
-      </p>
-      <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-muted px-3 py-2">
-        Tuesday has 2:00, 2:45 and 3:30 free. Which one suits you?
-      </p>
     </div>
   );
 }

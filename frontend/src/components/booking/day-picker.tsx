@@ -31,17 +31,13 @@ export function DayPicker({ timezone, hours, value, onChange, days = 14 }: DayPi
             disabled={closed}
             onClick={() => onChange(d.date)}
             className={cn(
-              'flex w-18 shrink-0 snap-start flex-col items-center rounded-lg border bg-card px-2 py-2.5 text-sm transition-colors hover:border-primary/50',
-              selected && 'border-primary bg-primary text-primary-foreground hover:border-primary',
-              closed && 'cursor-not-allowed opacity-45 hover:border-border',
+              'slip flex h-16 w-18 shrink-0 snap-start flex-col items-center justify-center rounded-sm px-2 text-sm text-letterhead transition-[border-color,background-color] duration-200 hover:border-solid hover:border-stamp',
+              selected && 'border-solid border-stamp bg-stamp-soft text-stamp',
+              closed &&
+                'cursor-not-allowed opacity-45 hover:border-dashed hover:border-[color:var(--rule-strong)]',
             )}
           >
-            <span
-              className={cn(
-                'text-xs',
-                selected ? 'text-primary-foreground/85' : 'text-muted-foreground',
-              )}
-            >
+            <span className={cn('text-xs', selected ? 'text-stamp' : 'text-muted-foreground')}>
               {d.weekdayLabel}
             </span>
             <span className="mt-0.5 font-medium">{d.dayLabel}</span>

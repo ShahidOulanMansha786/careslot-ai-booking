@@ -16,7 +16,7 @@ export default function AppointmentsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight">My appointments</h1>
+      <h1 className="font-letterhead text-4xl text-letterhead-deep sm:text-5xl">My appointments</h1>
 
       <div role="tablist" aria-label="Appointments" className="inline-flex rounded-lg bg-muted p-1">
         {TABS.map((tab) => (

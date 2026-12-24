@@ -1,40 +1,66 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
-import { BookingForm } from '@/components/booking/booking-form';
+import { BookingForm, type BookingDraft } from '@/components/booking/booking-form';
 import { useClinic } from '@/hooks/use-appointments';
-import { formatLongDay, formatTime } from '@/lib/datetime';
+import { dateKey, formatLongDay, formatTime } from '@/lib/datetime';
 
 export default function NewAppointmentPage() {
-  const router = useRouter();
-  const clinic = useClinic();
-
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1 text-sm text-pencil hover:text-letterhead"
         >
           <ArrowLeft className="size-4" aria-hidden />
           Back
         </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight">Book an appointment</h1>
-        <p className="mt-1 text-muted-foreground">Times are shown in clinic time.</p>
+        <h1 className="font-letterhead mt-4 text-4xl text-letterhead-deep sm:text-5xl">
+          Book a visit
+        </h1>
+        <p className="mt-2 text-pencil">
+          Pick a service and a free time. Times are in Pakistan time.
+        </p>
       </div>
-
-      <BookingForm
-        onBooked={(a) => {
-          const tz = clinic.data?.timezone ?? 'UTC';
-          toast.success(
-            `Booked: ${a.service.name} on ${formatLongDay(a.startsAt, tz)} at ${formatTime(a.startsAt, tz)}.`,
-          );
-          router.push('/dashboard');
-        }}
-      />
+      <Suspense>
+        <PrefilledForm />
+      </Suspense>
     </div>
+  );
+}
+
+// A free time tapped on the public page arrives in the URL and is picked already
+function PrefilledForm() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const clinic = useClinic();
+  const tz = clinic.data?.timezone;
+  const startsAt = params.get('startsAt') ?? undefined;
+  const validStart = startsAt && !Number.isNaN(Date.parse(startsAt)) ? startsAt : undefined;
+
+  if (validStart && !tz) return null;
+
+  const initial: BookingDraft = {
+    serviceId: params.get('serviceId') ?? undefined,
+    startsAt: validStart,
+    date: validStart && tz ? dateKey(new Date(validStart), tz) : undefined,
+  };
+
+  return (
+    <BookingForm
+      initial={initial}
+      onBooked={(a) => {
+        const zone = tz ?? 'UTC';
+        toast.success(
+          `Booked: ${a.service.name} on ${formatLongDay(a.startsAt, zone)} at ${formatTime(a.startsAt, zone)}.`,
+        );
+        router.push('/dashboard');
+      }}
+    />
   );
 }

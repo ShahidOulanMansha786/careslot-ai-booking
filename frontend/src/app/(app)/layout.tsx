@@ -9,7 +9,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <AppHeader />
       <RequireSession>
         <ChatProvider>
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
+          <div className="flex flex-1 flex-col sm:px-6 sm:pt-6 sm:pb-10">
+            <main className="ruled sheet mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:rounded-sm sm:px-10 sm:py-10">
+              {children}
+            </main>
+          </div>
           <AppChatWidget />
         </ChatProvider>
       </RequireSession>

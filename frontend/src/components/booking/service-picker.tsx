@@ -25,12 +25,14 @@ export function ServicePicker({ services, currency, value, onChange }: ServicePi
             aria-checked={selected}
             onClick={() => onChange(s.id)}
             className={cn(
-              'flex items-start justify-between gap-3 rounded-lg border bg-card p-3 text-left transition-colors hover:border-primary/50',
-              selected && 'border-primary bg-primary-soft/60 ring-1 ring-primary',
+              'slip flex min-h-16 items-start justify-between gap-3 rounded-sm p-3 text-left transition-[border-color,background-color] duration-200 hover:border-solid hover:border-stamp',
+              selected && 'border-solid border-stamp bg-stamp-soft',
             )}
           >
             <span className="min-w-0">
-              <span className="block font-medium">{s.name}</span>
+              <span className={cn('block font-medium text-letterhead', selected && 'text-stamp')}>
+                {s.name}
+              </span>
               <span className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Clock className="size-3.5" aria-hidden />
                 {s.durationMin} min · {formatPrice(s.priceCents, currency)}
@@ -39,7 +41,7 @@ export function ServicePicker({ services, currency, value, onChange }: ServicePi
             <span
               className={cn(
                 'mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border',
-                selected ? 'border-primary bg-primary text-primary-foreground' : 'border-input',
+                selected ? 'border-stamp bg-stamp text-white' : 'border-input',
               )}
             >
               {selected && <Check className="size-3" aria-hidden />}

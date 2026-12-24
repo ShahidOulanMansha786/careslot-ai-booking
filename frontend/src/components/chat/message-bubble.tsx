@@ -1,7 +1,8 @@
 'use client';
 
-import { AlertCircle, Bot, CalendarPlus, CheckCircle2, RotateCw } from 'lucide-react';
+import { AlertCircle, CalendarPlus, CheckCircle2, RotateCw } from 'lucide-react';
 import type { BookingDraftData } from '@careslot/shared';
+import { Monogram } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { formatTime } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
@@ -31,16 +32,12 @@ export function MessageBubble(props: Props) {
 
   return (
     <li className={cn('flex gap-2', mine ? 'justify-end' : 'justify-start')}>
-      {!mine && (
-        <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
-          <Bot className="size-4" aria-hidden />
-        </span>
-      )}
+      {!mine && <Monogram className="mt-0.5 size-7 text-letterhead" />}
       <div className={cn('flex max-w-[85%] flex-col gap-2', mine && 'items-end')}>
         <div
           className={cn(
             'rounded-2xl px-3.5 py-2 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap',
-            mine ? 'rounded-br-md bg-primary text-primary-foreground' : 'rounded-bl-md bg-muted',
+            mine ? 'rounded-br-md bg-ballpoint text-white' : 'rounded-bl-md bg-muted',
             message.delivery === 'sending' && 'opacity-70',
             message.delivery === 'failed' && 'bg-destructive-soft text-destructive',
             meta.appointmentId && 'bg-success-soft text-foreground',

@@ -81,7 +81,7 @@ export function SlotPicker(props: SlotPickerProps) {
         if (slots.length === 0) return null;
         return (
           <fieldset key={label}>
-            <legend className="mb-2 text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <legend className="mb-2 text-xs font-semibold tracking-[0.14em] text-pencil uppercase">
               {label}
             </legend>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -94,8 +94,8 @@ export function SlotPicker(props: SlotPickerProps) {
                     aria-pressed={selected}
                     onClick={() => onChange(slot.startsAt)}
                     className={cn(
-                      'h-10 rounded-md border bg-card text-sm font-medium tabular-nums transition-colors hover:border-primary/60',
-                      selected && 'border-primary bg-primary text-primary-foreground',
+                      'slip h-11 rounded-sm text-sm font-semibold text-letterhead transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-solid hover:border-stamp hover:text-stamp',
+                      selected && 'border-solid border-stamp bg-stamp-soft text-stamp',
                     )}
                   >
                     {formatTime(slot.startsAt, timezone)}

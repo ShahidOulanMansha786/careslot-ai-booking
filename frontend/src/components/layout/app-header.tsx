@@ -30,7 +30,7 @@ export function AppHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-card/85 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b-[3px] border-double border-letterhead bg-paper/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
@@ -42,8 +42,8 @@ export function AppHeader() {
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-                  active && 'bg-muted text-foreground',
+                  'rounded-md px-3 py-1.5 text-sm font-medium text-pencil transition-colors hover:text-letterhead',
+                  active && 'bg-primary-soft text-letterhead',
                 )}
               >
                 {label}

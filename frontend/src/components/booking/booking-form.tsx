@@ -201,7 +201,7 @@ function Step({
 }) {
   return (
     <section inert={disabled} className={disabled ? 'opacity-50' : undefined}>
-      <h2 className="mb-3 flex items-center gap-2 font-medium">
+      <h2 className="font-letterhead mb-4 flex items-center gap-3 text-2xl text-letterhead-deep">
         <span className="grid size-6 place-items-center rounded-full bg-primary-soft text-xs font-semibold text-primary">
           {number}
         </span>

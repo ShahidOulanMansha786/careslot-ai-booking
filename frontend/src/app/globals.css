@@ -1,45 +1,40 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
+/* The clinic letterhead: cool pad paper, blue ruling, letterhead teal,
+   ballpoint blue for the patient's words, violet stamp ink for confirmations. */
 :root {
-  --background: oklch(0.985 0.003 200);
-  --foreground: oklch(0.22 0.02 230);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--foreground);
-  --muted: oklch(0.96 0.006 210);
-  --muted-foreground: oklch(0.5 0.02 230);
-  --border: oklch(0.91 0.008 220);
-  --input: oklch(0.88 0.01 220);
-  --ring: oklch(0.55 0.1 185);
-  --primary: oklch(0.5 0.1 185);
-  --primary-hover: oklch(0.45 0.1 185);
-  --primary-foreground: oklch(0.99 0 0);
-  --primary-soft: oklch(0.95 0.03 185);
-  --destructive: oklch(0.56 0.2 25);
-  --destructive-soft: oklch(0.96 0.03 25);
-  --success: oklch(0.55 0.13 155);
-  --success-soft: oklch(0.96 0.04 155);
-  --radius: 0.75rem;
-}
+  --desk: #e8edf1;
+  --paper: #fbfcfe;
+  --rule: #d6e2ee;
+  --rule-strong: #b9cbdd;
+  --letterhead: #0f5257;
+  --letterhead-deep: #0a3a3e;
+  --letterhead-soft: #e2eeee;
+  --ballpoint: #1f3fbf;
+  --stamp: #5b3fa8;
+  --stamp-soft: #efeaf9;
+  --pencil: #5d6f75;
+  --ink: #142629;
 
-.dark {
-  --background: oklch(0.17 0.015 230);
-  --foreground: oklch(0.95 0.005 220);
-  --card: oklch(0.21 0.015 230);
-  --muted: oklch(0.25 0.015 230);
-  --muted-foreground: oklch(0.7 0.015 220);
-  --border: oklch(0.3 0.015 230);
-  --input: oklch(0.34 0.015 230);
-  --ring: oklch(0.7 0.1 185);
-  --primary: oklch(0.7 0.11 185);
-  --primary-hover: oklch(0.75 0.11 185);
-  --primary-foreground: oklch(0.18 0.02 230);
-  --primary-soft: oklch(0.28 0.04 185);
-  --destructive: oklch(0.68 0.18 25);
-  --destructive-soft: oklch(0.3 0.06 25);
-  --success: oklch(0.7 0.13 155);
-  --success-soft: oklch(0.28 0.05 155);
+  --background: var(--desk);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --muted: #edf2f6;
+  --muted-foreground: var(--pencil);
+  --border: var(--rule);
+  --input: var(--rule-strong);
+  --ring: var(--ballpoint);
+  --primary: var(--letterhead);
+  --primary-hover: var(--letterhead-deep);
+  --primary-foreground: #fbfcfe;
+  --primary-soft: var(--letterhead-soft);
+  --destructive: #b4232c;
+  --destructive-soft: #fbecec;
+  --success: #17704b;
+  --success-soft: #e5f3ec;
+  --radius: 0.375rem;
+  --ruling: 32px;
 }
 
 @theme inline {
@@ -60,22 +55,160 @@
   --color-destructive-soft: var(--destructive-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-paper: var(--paper);
+  --color-desk: var(--desk);
+  --color-rule: var(--rule);
+  --color-letterhead: var(--letterhead);
+  --color-letterhead-deep: var(--letterhead-deep);
+  --color-ballpoint: var(--ballpoint);
+  --color-stamp: var(--stamp);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-pencil: var(--pencil);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-letterhead: var(--font-gloock);
+  --font-hand: var(--font-kalam);
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+  html {
+    scrollbar-color: var(--rule-strong) var(--desk);
+  }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background font-sans text-foreground;
+    caret-color: var(--ballpoint);
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--stamp) 22%, transparent);
+    color: var(--ink);
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    @apply outline-none;
+    box-shadow:
+      0 0 0 2px var(--paper),
+      0 0 0 4px var(--ballpoint);
+  }
+  a {
+    text-underline-offset: 0.22em;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in oklab, var(--pencil) 85%, transparent);
+  }
+}
+
+@layer components {
+  /* Pad ruling: one pitch for the whole sheet */
+  .ruled {
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--ruling) - 1px),
+      var(--rule) calc(var(--ruling) - 1px) var(--ruling)
+    );
+  }
+  .sheet {
+    background-color: var(--paper);
+    box-shadow:
+      0 1px 0 rgb(15 82 87 / 0.04),
+      0 18px 40px -18px rgb(10 58 62 / 0.22);
+  }
+  /* The letterhead's printed double rule */
+  .double-rule {
+    border-bottom: 3px double var(--letterhead);
+  }
+  .font-letterhead {
+    font-family: var(--font-letterhead);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+  /* Tear-off slip: identical editions, only the ink changes with state */
+  .slip {
+    position: relative;
+    background: #fff;
+    border: 1.5px dashed color-mix(in oklab, var(--letterhead) 55%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.45) rotate(var(--stamp-from, -24deg));
+    filter: blur(3px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(var(--stamp-rest, -11deg));
+    filter: blur(0);
+  }
+  72% {
+    transform: scale(1.03) rotate(var(--stamp-rest, -11deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--stamp-rest, -11deg));
+  }
+}
+
+@keyframes ink-bloom {
+  from {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes write-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes ink-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
   }
 }

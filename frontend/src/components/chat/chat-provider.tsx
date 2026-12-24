@@ -14,6 +14,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { ChatHistory, SendMessageResult } from '@careslot/shared';
 import { api, ApiError } from '@/lib/api';
+import { takePendingRequest } from '@/lib/pending';
 import { createChatSocket, type ChatSocket } from '@/lib/socket';
 import { chatReducer, initialChatState, type ChatState, type UiMessage } from './chat-state';
 
@@ -117,6 +118,22 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     },
     [sessionId],
   );
+
+  // A request written on the public page before sign-up is sent once the chat is ready
+  const pendingSent = useRef(false);
+  useEffect(() => {
+    if (state.status !== 'ready' || pendingSent.current) return;
+    const timer = setTimeout(() => {
+      if (pendingSent.current) return;
+      pendingSent.current = true;
+      const text = takePendingRequest();
+      if (!text) return;
+      const clientId = crypto.randomUUID();
+      dispatch({ type: 'optimistic', clientId, text });
+      void deliver(text, clientId);
+    });
+    return () => clearTimeout(timer);
+  }, [state.status, deliver]);
 
   const value = useMemo<ChatContextValue>(
     () => ({

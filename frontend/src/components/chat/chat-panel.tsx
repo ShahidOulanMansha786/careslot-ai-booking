@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BookingDraftData } from '@careslot/shared';
-import { Bot, CalendarPlus, Loader2, SquarePen, X } from 'lucide-react';
+import { CalendarPlus, Loader2, SquarePen, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { Monogram } from '@/components/brand/logo';
 import { BookingForm, type BookingDraft } from '@/components/booking/booking-form';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -69,18 +70,17 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
   return (
     <section
       aria-label="Chat with the booking assistant"
-      className={cn(
-        'flex min-h-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm',
-        className,
-      )}
+      className={cn('flex min-h-0 flex-col overflow-hidden rounded-sm border bg-card', className)}
     >
       <header className="flex items-center gap-3 border-b px-4 py-3">
-        <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
-          <Bot className="size-5" aria-hidden />
-        </span>
+        <Monogram className="size-9 text-letterhead" />
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold">Booking assistant</h2>
-          <ConnectionBadge connection={connection} />
+          {connection === 'online' ? (
+            <p className="text-xs text-pencil">CareSlot Family Clinic</p>
+          ) : (
+            <ConnectionBadge connection={connection} />
+          )}
         </div>
         <Button
           variant="ghost"

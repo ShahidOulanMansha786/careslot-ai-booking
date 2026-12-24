@@ -1,19 +1,36 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { Bot, MessageCircle, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { MessageCircle, X } from 'lucide-react';
+import { Monogram } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/use-session';
 import { cn } from '@/lib/utils';
 
 // Chat widget for the public site. Booking needs an account, so it asks visitors to sign in first.
-export function PublicChatLauncher() {
+export function PublicChatLauncher({ waitFor }: { waitFor?: string }) {
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
+  // The hero has its own request line, so the launcher waits until that element scrolls away
+  const [targetInView, setTargetInView] = useState(Boolean(waitFor));
+
+  useEffect(() => {
+    const target = waitFor && document.getElementById(waitFor);
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => setTargetInView(entry.isIntersecting));
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [waitFor]);
+  const hidden = targetInView && !open;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    <div
+      className={cn(
+        'fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 transition-[opacity,transform] duration-300 sm:right-6 sm:bottom-6',
+        hidden && 'pointer-events-none invisible translate-y-3 opacity-0',
+      )}
+    >
       <div
         role="dialog"
         aria-label="Booking assistant"
@@ -23,9 +40,7 @@ export function PublicChatLauncher() {
         )}
       >
         <div className="flex items-start gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-            <Bot className="size-5" aria-hidden />
-          </span>
+          <Monogram className="size-9 text-letterhead" />
           <div className="flex-1">
             <p className="font-medium">Hi! I can book your visit.</p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -65,7 +80,7 @@ export function PublicChatLauncher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? 'Close chat' : 'Chat with the booking assistant'}
-        className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 hover:bg-primary-hover"
+        className="grid size-12 place-items-center sm:size-14 rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 hover:bg-primary-hover"
       >
         <MessageCircle className="size-6" aria-hidden />
       </button>

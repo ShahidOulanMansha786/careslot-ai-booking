@@ -1,7 +1,8 @@
 'use client';
 
-import { CalendarCheck2, CheckCircle2, Clock, Pencil } from 'lucide-react';
+import { CalendarCheck2, Clock, Pencil } from 'lucide-react';
 import type { BookingDraftData } from '@careslot/shared';
+import { Stamp } from '@/components/brand/stamp';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useClinic, useCreateAppointment } from '@/hooks/use-appointments';
@@ -44,7 +45,7 @@ export function BookingConfirmCard({
     });
 
   return (
-    <div className="w-full max-w-xs rounded-xl border bg-card p-3 shadow-xs">
+    <div className="relative w-full max-w-xs overflow-hidden rounded-sm border border-rule bg-white p-3.5 shadow-[0_12px_24px_-18px_rgb(10_58_62/0.55)]">
       <p className="flex items-center gap-2 text-sm font-medium">
         <CalendarCheck2 className="size-4 text-primary" aria-hidden />
         {draft.serviceName ?? service?.name}
@@ -76,13 +77,10 @@ export function BookingConfirmCard({
       )}
 
       {done ? (
-        <p
-          className="mt-3 flex items-center gap-1.5 text-sm font-medium text-success"
-          role="status"
-        >
-          <CheckCircle2 className="size-4" aria-hidden />
-          Booked
-        </p>
+        <div className="mt-2 flex items-center justify-between" role="status">
+          <p className="text-sm font-medium text-success">Booked</p>
+          <Stamp animate={create.isSuccess} size={84} />
+        </div>
       ) : active ? (
         <div className="mt-3 flex gap-2">
           {slotTaken ? (

@@ -16,7 +16,9 @@ export default function DashboardPage() {
       <div className="space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Hi {firstName}</h1>
+            <h1 className="font-letterhead text-4xl text-letterhead-deep sm:text-5xl">
+              Hi {firstName}
+            </h1>
             <p className="mt-1 text-muted-foreground">
               Your upcoming visits at {session?.business.name}.
             </p>
@@ -31,7 +33,7 @@ export default function DashboardPage() {
 
         <section aria-labelledby="upcoming-heading" className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 id="upcoming-heading" className="font-medium">
+            <h2 id="upcoming-heading" className="font-letterhead text-2xl text-letterhead-deep">
               Upcoming
             </h2>
             <Link
