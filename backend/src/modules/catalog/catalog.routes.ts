@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { availabilityQuerySchema } from '@careslot/shared';
+import { availabilityQuerySchema, publicNextSlotsQuerySchema } from '@careslot/shared';
 import { requireAuth } from '../../middleware/require-auth';
 import { validate } from '../../middleware/validate';
 import * as controller from './catalog.controller';
@@ -12,4 +12,12 @@ catalogRouter.get(
   requireAuth,
   validate({ query: availabilityQuerySchema }),
   controller.availability,
+);
+
+// Public, read-only: the landing page shows real services and next free times
+catalogRouter.get('/public/clinic', controller.publicClinic);
+catalogRouter.get(
+  '/public/next-slots',
+  validate({ query: publicNextSlotsQuerySchema }),
+  controller.publicNextSlots,
 );

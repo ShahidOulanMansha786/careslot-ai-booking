@@ -91,3 +91,15 @@ export type CreateAppointmentInput = z.input<typeof createAppointmentSchema>;
 export type CreateAppointmentData = z.output<typeof createAppointmentSchema>;
 export type ListAppointmentsQuery = z.output<typeof listAppointmentsQuerySchema>;
 export type AppointmentScope = ListAppointmentsQuery['scope'];
+
+export interface PublicClinic extends ClinicInfo {
+  name: string;
+}
+
+export interface NextFreeSlots {
+  serviceId: string;
+  date: string | null;
+  slots: Slot[];
+}
+
+export const publicNextSlotsQuerySchema = z.object({ serviceId: uuid.optional() });
