@@ -14,6 +14,12 @@ function limiter(windowMinutes: number, limit: number, message: string) {
   });
 }
 
+export const chatLimiter = limiter(
+  1,
+  20,
+  'You are sending messages too fast. Please wait a moment.',
+);
+
 export const globalLimiter = limiter(1, 300, 'Too many requests. Please wait a moment.');
 export const authLimiter = limiter(
   15,

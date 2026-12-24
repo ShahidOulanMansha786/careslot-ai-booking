@@ -12,6 +12,7 @@ import { PG, pgErrorOf } from '../../lib/pg-errors';
 import type { SessionClaims } from '../../lib/session';
 import { businessTimezone, requireService } from '../catalog/catalog.service';
 import { fitsOpeningHours } from '../catalog/catalog.repository';
+import { emitToUser } from '../chat/chat-events';
 import * as repo from './appointment.repository';
 
 const DAY_MS = 86_400_000;
@@ -82,7 +83,7 @@ export async function createAppointment(
   }
 
   try {
-    return await repo.insertAppointment({
+    const appointment = await repo.insertAppointment({
       ...ownerOf(claims),
       serviceId: service.id,
       startsAt: startsAt.toISOString(),
@@ -91,6 +92,11 @@ export async function createAppointment(
       notes: input.notes,
       chatSessionId: input.chatSessionId,
     });
+    emitToUser(claims.userId, 'booking:confirmed', {
+      sessionId: input.chatSessionId,
+      appointment,
+    });
+    return appointment;
   } catch (err) {
     if (pgErrorOf(err).code === PG.EXCLUSION_VIOLATION) throw slotTaken();
     throw err;

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/brand/logo';
+import { PublicChatLauncher } from '@/components/chat/public-chat-launcher';
 import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
@@ -32,6 +33,7 @@ export default function HomePage() {
           </Button>
         </div>
       </main>
+      <PublicChatLauncher />
     </div>
   );
 }

@@ -76,7 +76,7 @@ frontend/
 | Kind of state                                         | Tool                                 |
 | ----------------------------------------------------- | ------------------------------------ |
 | Server data (appointments, services, user)            | TanStack Query                       |
-| Chat conversation (messages, typing, draft, fallback) | `useReducer` in `useChat`            |
+| Chat conversation (messages, typing, draft, fallback) | `useReducer` in `ChatProvider`       |
 | Forms                                                 | react-hook-form + shared zod schemas |
 | Socket connection                                     | `SocketProvider` (React context)     |
 
@@ -121,28 +121,25 @@ Full details (SQL, rules, indexes, performance notes): [database.md](database.md
 
 Base path: `/api/v1`
 
-| Area         | Endpoints                                                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Auth         | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`                                                 |
-| Catalog      | `GET /clinic` (time zone, currency, hours, services), `GET /availability?serviceId=&date=&excludeId=`                          |
-| Appointments | `POST /appointments`, `GET /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`, `POST /appointments/:id/cancel` |
-| Chat         | `POST /chat/sessions`, `GET /chat/sessions`, `GET /chat/sessions/:id/messages`, `POST /chat/sessions/:id/messages`             |
-| Health       | `GET /healthz`                                                                                                                 |
+| Area         | Endpoints                                                                                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Auth         | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`                                                                                             |
+| Catalog      | `GET /clinic` (time zone, currency, hours, services), `GET /availability?serviceId=&date=&excludeId=`                                                                      |
+| Appointments | `POST /appointments`, `GET /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`, `POST /appointments/:id/cancel`                                             |
+| Chat         | `GET /chat/session` (current, or start one), `POST /chat/sessions` (new chat), `GET /chat/sessions`, `GET /chat/sessions/:id/messages`, `POST /chat/sessions/:id/messages` |
+| Health       | `GET /healthz`                                                                                                                                                             |
 
 Socket.IO events (namespace `/chat`, login cookie checked on connect):
 
-| Direction       | Event                   | Data                                  |
-| --------------- | ----------------------- | ------------------------------------- |
-| client → server | `session:join`          | `{ sessionId }`                       |
-| client → server | `message:send`          | `{ sessionId, text, clientId }` + ack |
-| server → client | `assistant:typing`      | `{ sessionId, typing }`               |
-| server → client | `message:new`           | message object (+ slot options)       |
-| server → client | `booking:draft`         | details ready to confirm              |
-| server → client | `booking:form_fallback` | draft so far + reason                 |
-| server → client | `booking:confirmed`     | the new appointment                   |
-| server → client | `error`                 | `{ code, message }`                   |
+| Direction       | Event               | Data                                                                  |
+| --------------- | ------------------- | --------------------------------------------------------------------- |
+| client → server | `session:join`      | `{ sessionId }` + ack                                                 |
+| client → server | `message:send`      | `{ sessionId, text, clientId }` + ack with the saved message          |
+| server → client | `assistant:typing`  | `{ sessionId, typing }`                                               |
+| server → client | `message:new`       | message; `metadata` can hold slots, a draft, confirm or form fallback |
+| server → client | `booking:confirmed` | the new appointment (sent to all of the user's tabs)                  |
 
-The REST message endpoint and the socket event use **the same chat service**, so both behave the same.
+The REST message endpoint and the socket event use **the same chat service**, so both behave the same. If WebSockets are blocked, the web app sends messages over REST instead. After a reconnect it reloads the latest messages, so nothing is missed. Socket messages are rate-limited per connection (8 per 20 seconds). Errors come back in the ack as `{ ok: false, error: { code, message } }`.
 
 ## 8. Deployment
 

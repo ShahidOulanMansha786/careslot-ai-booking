@@ -1,0 +1,160 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { Bot, CalendarPlus, Loader2, SquarePen, X } from 'lucide-react';
+import { toast } from 'sonner';
+import { BookingForm } from '@/components/booking/booking-form';
+import { Alert } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { useClinic } from '@/hooks/use-appointments';
+import { formatLongDay, formatTime } from '@/lib/datetime';
+import { cn } from '@/lib/utils';
+import { useChat } from './chat-provider';
+import { Composer } from './composer';
+import { ConnectionBadge } from './connection-badge';
+import { MessageBubble } from './message-bubble';
+import { TypingIndicator } from './typing-indicator';
+
+const QUICK_REPLIES = [
+  'Book a general checkup tomorrow morning',
+  'Dental cleaning next week',
+  'What times are free on Saturday?',
+];
+
+export function ChatPanel({ className, onClose }: { className?: string; onClose?: () => void }) {
+  const { state, connection, sendError, send, retry, newChat, reload } = useChat();
+  const clinic = useClinic();
+  const [formOpen, setFormOpen] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
+  const timezone = clinic.data?.timezone ?? 'UTC';
+  const onlyWelcome =
+    state.messages.length <= 1 && state.messages.every((m) => m.role === 'assistant');
+
+  useEffect(() => {
+    listRef.current?.lastElementChild?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  }, [state.messages.length, state.typing]);
+
+  return (
+    <section
+      aria-label="Chat with the booking assistant"
+      className={cn(
+        'flex min-h-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm',
+        className,
+      )}
+    >
+      <header className="flex items-center gap-3 border-b px-4 py-3">
+        <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
+          <Bot className="size-5" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-sm font-semibold">Booking assistant</h2>
+          <ConnectionBadge connection={connection} />
+        </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={newChat}
+          aria-label="Start a new chat"
+          title="New chat"
+        >
+          <SquarePen aria-hidden />
+        </Button>
+        {onClose && (
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close chat">
+            <X aria-hidden />
+          </Button>
+        )}
+      </header>
+
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+        {state.status === 'loading' && (
+          <div className="grid h-full place-items-center" role="status">
+            <Loader2 className="size-5 animate-spin text-muted-foreground" aria-hidden />
+            <span className="sr-only">Loading chat</span>
+          </div>
+        )}
+        {state.status === 'error' && (
+          <div className="space-y-3">
+            <Alert>We could not load the chat.</Alert>
+            <Button variant="outline" size="sm" onClick={reload}>
+              Try again
+            </Button>
+          </div>
+        )}
+        {state.status === 'ready' && (
+          <>
+            <ul
+              ref={listRef}
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions"
+              className="space-y-4"
+            >
+              {state.messages.map((m) => (
+                <MessageBubble
+                  key={m.id}
+                  message={m}
+                  timezone={timezone}
+                  onRetry={retry}
+                  onOpenForm={() => setFormOpen(true)}
+                />
+              ))}
+            </ul>
+            {state.typing && (
+              <div className="mt-4">
+                <TypingIndicator />
+              </div>
+            )}
+            {onlyWelcome && (
+              <div className="mt-5 flex flex-col items-start gap-2">
+                {QUICK_REPLIES.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => send(q)}
+                    className="rounded-full border border-primary/30 bg-primary-soft/50 px-3 py-1.5 text-left text-sm text-primary transition-colors hover:bg-primary-soft"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      <footer className="space-y-2 border-t p-3">
+        {sendError && <Alert className="py-2 text-xs">{sendError}</Alert>}
+        <Composer disabled={state.status !== 'ready'} onSend={send} />
+        <button
+          type="button"
+          onClick={() => setFormOpen(true)}
+          className="inline-flex items-center gap-1.5 px-1 text-xs text-muted-foreground hover:text-foreground"
+        >
+          <CalendarPlus className="size-3.5" aria-hidden />
+          Prefer a form? Book without chatting
+        </button>
+      </footer>
+
+      <Dialog open={formOpen} onOpenChange={setFormOpen}>
+        <DialogContent
+          title="Book an appointment"
+          description="Times are shown in clinic time."
+          className="sm:max-w-2xl"
+        >
+          <BookingForm
+            source="chat"
+            chatSessionId={state.session?.id}
+            onBooked={(a) => {
+              setFormOpen(false);
+              toast.success(
+                `Booked: ${a.service.name} on ${formatLongDay(a.startsAt, timezone)} at ${formatTime(a.startsAt, timezone)}.`,
+              );
+            }}
+          />
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}

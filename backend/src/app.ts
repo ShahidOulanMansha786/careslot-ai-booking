@@ -12,6 +12,7 @@ import { globalLimiter } from './middleware/rate-limit';
 import { appointmentRouter } from './modules/appointments/appointment.routes';
 import { authRouter } from './modules/auth/auth.routes';
 import { catalogRouter } from './modules/catalog/catalog.routes';
+import { chatRouter } from './modules/chat/chat.routes';
 
 export function createApp() {
   const app = express();
@@ -45,6 +46,7 @@ export function createApp() {
   api.use(globalLimiter);
   api.use('/auth', authRouter);
   api.use('/appointments', appointmentRouter);
+  api.use('/chat', chatRouter);
   api.use(catalogRouter);
   app.use('/api/v1', api);
 
