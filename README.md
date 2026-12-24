@@ -11,7 +11,7 @@ AI-assisted appointment booking for clinics. Patients chat with an assistant (or
 | Web      | Next.js, TypeScript, Tailwind CSS, shadcn/ui |
 | API      | Node.js, Express, Socket.IO, TypeScript      |
 | Database | PostgreSQL                                   |
-| AI       | Mistral (switchable to Groq)                 |
+| AI       | Groq (gpt-oss-120b, strict JSON schema)      |
 | Deploy   | Docker Compose, Caddy, Oracle Cloud          |
 
 ## Docs

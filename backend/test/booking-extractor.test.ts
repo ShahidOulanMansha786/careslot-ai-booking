@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildSystemPrompt,
+  EXTRACTION_SCHEMA,
   extractBooking,
   type ExtractionContext,
 } from '../src/ai/booking-extractor';
-import { FallbackProvider } from '../src/ai/fallback.provider';
 import { LlmError, type LlmProvider } from '../src/ai/llm-provider';
 
 const ctx: ExtractionContext = {
@@ -24,7 +24,7 @@ const fake = (answer: string | Error, name = 'fake'): LlmProvider => ({
   model: 'm',
   completeJson: async () => {
     if (answer instanceof Error) throw answer;
-    return { content: answer, servedBy: `${name}:m` };
+    return { content: answer };
   },
 });
 
@@ -74,25 +74,6 @@ describe('extractBooking', () => {
   });
 });
 
-describe('FallbackProvider', () => {
-  it('uses the backup when the first provider has a billing problem', async () => {
-    const chain = new FallbackProvider([
-      fake(new LlmError('billing', 'HTTP 402'), 'mistral'),
-      fake('{"intent":"greeting"}', 'groq'),
-    ]);
-    const r = await chain.completeJson([]);
-    expect(r.servedBy).toBe('groq:m');
-  });
-
-  it('throws the last error when every provider fails', async () => {
-    const chain = new FallbackProvider([
-      fake(new LlmError('auth', 'bad key'), 'a'),
-      fake(new LlmError('timeout', 'slow'), 'b'),
-    ]);
-    await expect(chain.completeJson([])).rejects.toMatchObject({ kind: 'timeout' });
-  });
-});
-
 describe('extractBooking with messy output', () => {
   it('reads a JSON object wrapped in text or a code fence', async () => {
     const r = await extractBooking(
@@ -100,5 +81,17 @@ describe('extractBooking with messy output', () => {
       ctx,
     );
     expect(r.ok && r.data.intent).toBe('greeting');
+  });
+});
+
+describe('EXTRACTION_SCHEMA', () => {
+  it('meets Groq strict mode rules: every field required, no extra fields', () => {
+    const schema = EXTRACTION_SCHEMA.schema as {
+      additionalProperties: boolean;
+      required: string[];
+      properties: Record<string, unknown>;
+    };
+    expect(schema.additionalProperties).toBe(false);
+    expect([...schema.required].sort()).toEqual(Object.keys(schema.properties).sort());
   });
 });

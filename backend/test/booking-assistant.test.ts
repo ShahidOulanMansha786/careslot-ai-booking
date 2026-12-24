@@ -88,7 +88,7 @@ const msg = (role: 'user' | 'assistant', content: string, metadata = {}): ChatMe
 let answer: object | Error;
 const completeJson = vi.fn(async () => {
   if (answer instanceof Error) throw answer;
-  return { content: JSON.stringify(answer), servedBy: 'fake:m' };
+  return { content: JSON.stringify(answer) };
 });
 const provider: LlmProvider = { name: 'fake', model: 'm', completeJson };
 const assistant = createBookingAssistant(provider);
@@ -241,5 +241,26 @@ describe('matchService', () => {
 
   it('returns nothing for a service the clinic does not offer', () => {
     expect(matchService('heart surgery', services)).toBeUndefined();
+  });
+});
+
+const { checkWeekday } = await import('../src/modules/chat/booking-assistant');
+
+describe('checkWeekday', () => {
+  const thursday = '2026-12-24';
+
+  it('fixes a date that does not match the weekday the patient named', () => {
+    expect(checkWeekday('2026-12-28', 'ok saturday then, morning please', thursday)).toBe(
+      '2026-12-26',
+    );
+  });
+
+  it('keeps a date that already matches', () => {
+    expect(checkWeekday('2026-12-29', 'next Tuesday afternoon', thursday)).toBe('2026-12-29');
+  });
+
+  it('leaves the date alone when no single weekday is named', () => {
+    expect(checkWeekday('2026-12-28', 'tomorrow please', thursday)).toBe('2026-12-28');
+    expect(checkWeekday('2026-12-28', 'monday or tuesday', thursday)).toBe('2026-12-28');
   });
 });

@@ -3,21 +3,24 @@ export interface LlmMessage {
   content: string;
 }
 
+export interface JsonSchema {
+  name: string;
+  schema: Record<string, unknown>;
+}
+
 export interface LlmResult {
   content: string;
   promptTokens?: number;
   completionTokens?: number;
-  servedBy?: string;
 }
 
 export interface LlmProvider {
   readonly name: string;
   readonly model: string;
-  completeJson(messages: LlmMessage[]): Promise<LlmResult>;
+  completeJson(messages: LlmMessage[], schema: JsonSchema): Promise<LlmResult>;
 }
 
-export type LlmErrorKind =
-  'timeout' | 'rate_limited' | 'auth' | 'billing' | 'http' | 'network' | 'empty';
+export type LlmErrorKind = 'timeout' | 'rate_limited' | 'auth' | 'http' | 'network' | 'empty';
 
 export class LlmError extends Error {
   constructor(

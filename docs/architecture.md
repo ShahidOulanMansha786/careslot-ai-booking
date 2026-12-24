@@ -24,7 +24,7 @@ Main goals:
 | **API** (Express) | REST endpoints, Socket.IO chat, business rules, auth, AI calls.            |
 | **PostgreSQL**    | Users, clinics, services, appointments, chats, AI logs.                    |
 | **Caddy**         | One public address. Free HTTPS. Sends each request to the right container. |
-| **Mistral**       | Reads the patient's message and returns booking details as JSON.           |
+| **Groq**          | Reads the patient's message and returns booking details as JSON.           |
 
 Because Caddy serves web and API from **the same domain**, the login cookie works without cross-site problems.
 

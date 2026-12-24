@@ -16,16 +16,15 @@ Each decision: what we chose, why, and what we give up.
 
 ## 3. AI extracts, our code decides
 
-- **Choice:** Mistral only turns text into JSON (intent, service, date, time). Our chat service checks slots, builds replies with real times, and asks the patient to confirm.
+- **Choice:** The AI (Groq) only turns text into JSON (intent, service, date, time). Our chat service checks slots, builds replies with real times, and asks the patient to confirm.
 - **Why:** AI can make mistakes. Business rules must be predictable and testable. The AI can never book, cancel or change anything by itself.
 - **Tradeoff:** Less "magic". The bot is focused on booking, not open conversation.
 
-## 4. Mistral behind a provider interface
+## 4. Groq with strict JSON output
 
-- **Choice:** `mistral-small-latest`, JSON mode, low temperature. Code depends on an `LlmProvider` interface.
-- **Why:** The assessment recommends Mistral (free key). The interface lets us switch to Groq or another provider with one env variable, and makes tests easy with a fake provider.
-- **Tradeoff:** A small extra layer of code.
-- **Extra:** If both keys are set, the second provider is a backup. This already helped in testing: the Mistral account returned 402 (no active plan) and Groq answered instead.
+- **Choice:** Groq with `openai/gpt-oss-120b`, temperature 0, and Structured Outputs in strict mode. Code depends on a small `LlmProvider` interface.
+- **Why:** The assessment suggests Mistral, and we built for it first, but its API needed a paid plan for our account (HTTP 402). Groq has a free tier, answers in about 1 second, and its strict mode uses constrained decoding, so every answer matches our JSON schema. The interface keeps the AI swappable and lets tests use a fake provider.
+- **Tradeoff:** One provider. If Groq is down or slow, the chat falls back to the booking form, so patients can still book.
 
 ## 5. Form fallback
 

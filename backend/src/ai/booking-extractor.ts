@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { BookingDraftData } from '@careslot/shared';
-import { LlmError, type LlmMessage, type LlmProvider } from './llm-provider';
+import { LlmError, type JsonSchema, type LlmMessage, type LlmProvider } from './llm-provider';
 
 export const INTENTS = [
   'book',
@@ -35,6 +35,27 @@ const extractionSchema = z.object({
 
 export type Extraction = z.output<typeof extractionSchema>;
 
+// Sent to Groq as a strict Structured Outputs schema, so the model can only answer in this shape.
+// Strict mode needs every field listed in "required" and no extra fields.
+export const EXTRACTION_SCHEMA: JsonSchema = {
+  name: 'booking_extraction',
+  schema: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['intent', 'service', 'date', 'time', 'time_of_day', 'notes', 'reply', 'confidence'],
+    properties: {
+      intent: { type: 'string', enum: [...INTENTS] },
+      service: { type: ['string', 'null'], description: 'Exact service name from the list' },
+      date: { type: ['string', 'null'], description: 'YYYY-MM-DD' },
+      time: { type: ['string', 'null'], description: '24-hour HH:MM' },
+      time_of_day: { type: ['string', 'null'], enum: ['morning', 'afternoon', 'evening', null] },
+      notes: { type: ['string', 'null'] },
+      reply: { type: 'string' },
+      confidence: { type: 'number', description: 'From 0 to 1' },
+    },
+  },
+};
+
 export interface ExtractionContext {
   clinicName: string;
   timezone: string;
@@ -53,17 +74,31 @@ export type ExtractionResult =
       data: Extraction;
       raw: string;
       latencyMs: number;
-      servedBy?: string;
       promptTokens?: number;
       completionTokens?: number;
     }
   | { ok: false; reason: 'provider_error' | 'invalid_output'; error: string; latencyMs: number };
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+// Models are weak at date arithmetic, so we hand them a lookup table instead
+function calendar(today: string, days = 14): string {
+  return Array.from({ length: days }, (_, i) => {
+    const d = new Date(`${today}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + i);
+    const label = i === 0 ? ' (today)' : i === 1 ? ' (tomorrow)' : '';
+    return `${d.toISOString().slice(0, 10)} ${WEEKDAYS[d.getUTCDay()]}${label}`;
+  }).join('\n');
+}
 
 export function buildSystemPrompt(ctx: ExtractionContext): string {
   const services = ctx.services.map((s) => `- ${s.name} (${s.durationMin} min)`).join('\n');
   const { serviceName, date, time } = ctx.draft;
   return `You read patient messages for ${ctx.clinicName} and pull out appointment details.
 Today is ${ctx.weekday} ${ctx.today}. The time now is ${ctx.nowTime} (${ctx.timezone}).
+
+Calendar (use it to turn day names into dates, do not calculate):
+${calendar(ctx.today)}
 
 Services:
 ${services}
@@ -118,7 +153,7 @@ export async function extractBooking(
 
   let result;
   try {
-    result = await provider.completeJson(messages);
+    result = await provider.completeJson(messages, EXTRACTION_SCHEMA);
   } catch (err) {
     const error =
       err instanceof LlmError ? `${err.kind}: ${err.message}` : 'unknown provider error';
@@ -139,7 +174,6 @@ export async function extractBooking(
     data: extractionSchema.parse(json),
     raw: result.content,
     latencyMs,
-    servedBy: result.servedBy,
     promptTokens: result.promptTokens,
     completionTokens: result.completionTokens,
   };

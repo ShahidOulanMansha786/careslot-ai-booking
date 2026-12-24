@@ -9,6 +9,7 @@ import {
 import { extractBooking, type Extraction } from '../../ai/booking-extractor';
 import type { LlmProvider } from '../../ai/llm-provider';
 import {
+  addDays,
   clinicNow,
   dayLabel,
   daysBetween,
@@ -90,6 +91,27 @@ function fallback(draft: BookingDraftData, content: string): AssistantReply {
 function publicDraft(draft: BookingDraftData): BookingDraftData {
   const { unclearTurns: _ignored, ...rest } = draft;
   return rest;
+}
+
+const WEEKDAY_WORDS: [RegExp, number][] = [
+  [/\bsun(day)?\b/i, 0],
+  [/\bmon(day)?\b/i, 1],
+  [/\btue(s|sday)?\b/i, 2],
+  [/\bwed(nesday)?\b/i, 3],
+  [/\bthu(rs|rsday)?\b/i, 4],
+  [/\bfri(day)?\b/i, 5],
+  [/\bsat(urday)?\b/i, 6],
+];
+
+// If the patient names exactly one weekday and the model's date falls on another one,
+// trust the patient: move to the next date with that weekday.
+export function checkWeekday(date: string | null, message: string | undefined, today: string) {
+  if (!date || !message) return date;
+  const named = WEEKDAY_WORDS.filter(([re]) => re.test(message)).map(([, day]) => day);
+  if (named.length !== 1 || weekdayOf(date) === named[0]) return date;
+  let fixed = addDays(today, 1);
+  while (weekdayOf(fixed) !== named[0]) fixed = addDays(fixed, 1);
+  return fixed;
 }
 
 // A tap on a time chip sends its label, for example "10:30 AM".
@@ -364,14 +386,11 @@ export function createBookingAssistant(provider: LlmProvider | null): Assistant 
       );
     }
 
-    const x = result.data;
-    const [servedProvider, servedModel] = (
-      result.servedBy ?? `${provider.name}:${provider.model}`
-    ).split(':');
+    const x = { ...result.data, date: checkWeekday(result.data.date, lastMessage, now.date) };
     const lowConfidence = x.confidence < MIN_CONFIDENCE;
     await logCall(ctx, session.id, {
-      provider: servedProvider!,
-      model: servedModel ?? provider.model,
+      provider: provider.name,
+      model: provider.model,
       status: lowConfidence ? 'low_confidence' : 'ok',
       latencyMs: result.latencyMs,
       promptTokens: result.promptTokens,
