@@ -6,6 +6,9 @@ const schema = z.object({
   DATABASE_URL: z.url().default('postgres://careslot:careslot@localhost:5434/careslot'),
   DB_POOL_MAX: z.coerce.number().int().positive().default(10),
   DB_DIR: z.string().default('db'),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+  SESSION_DAYS: z.coerce.number().int().min(1).max(30).default(7),
+  DEFAULT_BUSINESS_SLUG: z.string().default('careslot-clinic'),
   CLIENT_ORIGIN: z.string().default('http://localhost:3000'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
