@@ -3,16 +3,17 @@
   "private": true,
   "description": "AI-assisted clinic appointment booking",
   "workspaces": [
-    "packages/*",
-    "apps/*"
+    "shared",
+    "backend",
+    "frontend"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:api": "npm run dev --workspace @careslot/api",
-    "dev:web": "npm run dev --workspace @careslot/web",
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm run dev --workspace @careslot/backend",
+    "dev:frontend": "npm run dev --workspace @careslot/frontend",
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -20,8 +21,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:up": "docker compose up -d --wait db",
-    "db:migrate": "npm run db:migrate --workspace @careslot/api",
-    "db:seed": "npm run db:seed --workspace @careslot/api",
+    "db:migrate": "npm run db:migrate --workspace @careslot/backend",
+    "db:seed": "npm run db:seed --workspace @careslot/backend",
     "db:reset": "docker compose down -v && docker compose up -d --wait db && npm run db:migrate && npm run db:seed"
   },
   "devDependencies": {

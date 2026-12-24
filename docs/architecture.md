@@ -40,7 +40,7 @@ Rules:
 - Only **repositories** write SQL.
 - The **AI** module has **no database access**. It takes text in and gives checked JSON back.
 - The **chat** service is the only place that connects AI output with booking rules.
-- Shared types and validation (zod) live in `packages/shared`, so the frontend and backend use the same rules.
+- Shared types and validation (zod) live in `shared/`, so the frontend and backend use the same rules.
 
 ### 3.2 Request pipeline (REST)
 
@@ -62,7 +62,7 @@ All errors have the same shape:
 ## 4. Frontend design
 
 ```
-apps/web
+frontend/
   app/                 pages: /, /login, /signup, /dashboard, /appointments, /appointments/new
   components/chat/     ChatWidget, MessageList, Composer, TypingIndicator,
                        BookingConfirmCard, SlotPicker, InlineBookingForm

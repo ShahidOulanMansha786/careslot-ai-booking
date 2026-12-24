@@ -1,5 +1,5 @@
 {
-  "name": "@careslot/web",
+  "name": "@careslot/frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {

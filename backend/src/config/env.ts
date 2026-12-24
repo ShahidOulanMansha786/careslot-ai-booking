@@ -5,7 +5,7 @@ const schema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   DATABASE_URL: z.url().default('postgres://careslot:careslot@localhost:5434/careslot'),
   DB_POOL_MAX: z.coerce.number().int().positive().default(10),
-  DB_DIR: z.string().default('../../db'),
+  DB_DIR: z.string().default('db'),
   CLIENT_ORIGIN: z.string().default('http://localhost:3000'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });

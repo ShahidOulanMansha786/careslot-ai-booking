@@ -1,6 +1,6 @@
 # Database
 
-PostgreSQL 16. The schema is plain SQL in [db/migrations](../db/migrations), and demo data is in [db/seeds](../db/seeds).
+PostgreSQL 16. The schema is plain SQL in [db/migrations](../backend/db/migrations), and demo data is in [db/seeds](../backend/db/seeds).
 
 ![Database](diagrams/database-erd.png)
 
@@ -17,7 +17,7 @@ PostgreSQL 16. The schema is plain SQL in [db/migrations](../db/migrations), and
 | `chat_messages`   | One row per message in a conversation.                                          |
 | `ai_interactions` | Log of every AI call: model, time taken, status, and checked output.            |
 
-Full SQL: [001_init.sql](../db/migrations/001_init.sql)
+Full SQL: [001_init.sql](../backend/db/migrations/001_init.sql)
 
 ## Rules the database enforces
 
@@ -70,11 +70,11 @@ Primary keys, `UNIQUE` rules and `business_hours (business_id, weekday)` already
 
 ## Sample inserts
 
-The full demo data is in [001_demo.sql](../db/seeds/001_demo.sql): 2 clinics, 6 services, opening hours, 3 users, 4 appointments and 1 chat. A short example:
+The full demo data is in [001_demo.sql](../backend/db/seeds/001_demo.sql): 2 clinics, 6 services, opening hours, 3 users, 4 appointments and 1 chat. A short example:
 
 ```sql
 INSERT INTO businesses (id, name, slug, timezone)
-VALUES ('11111111-1111-4111-8111-111111111111', 'CareSlot Family Clinic', 'careslot-clinic', 'UTC');
+VALUES ('11111111-1111-4111-8111-111111111111', 'CareSlot Family Clinic', 'careslot-clinic', 'Asia/Karachi');
 
 INSERT INTO services (business_id, name, duration_min, price_cents)
 VALUES ('11111111-1111-4111-8111-111111111111', 'Dental Cleaning', 45, 6000);
@@ -82,7 +82,7 @@ VALUES ('11111111-1111-4111-8111-111111111111', 'Dental Cleaning', 45, 6000);
 INSERT INTO appointments (business_id, user_id, service_id, starts_at, ends_at, status, source)
 VALUES ('11111111-1111-4111-8111-111111111111', 'c0000000-0000-4000-8000-000000000001',
         'a0000000-0000-4000-8000-000000000002',
-        '2027-01-05 14:00+00', '2027-01-05 14:45+00', 'confirmed', 'form');
+        '2027-01-05 14:00+05', '2027-01-05 14:45+05', 'confirmed', 'form');
 ```
 
 Demo login: `demo@careslot.test` / `Demo@1234`
