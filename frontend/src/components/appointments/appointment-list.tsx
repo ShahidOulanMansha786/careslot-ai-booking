@@ -34,7 +34,7 @@ export function AppointmentList({
     return (
       <div className="space-y-3" role="status" aria-label="Loading appointments">
         {Array.from({ length: 3 }, (_, i) => (
-          <Skeleton key={i} className="h-22 rounded-xl" />
+          <Skeleton key={i} className="h-22 rounded-sm" />
         ))}
       </div>
     );
@@ -53,7 +53,7 @@ export function AppointmentList({
 
   if (items.length === 0) {
     return (
-      <div className="grid place-items-center rounded-xl border border-dashed bg-card px-6 py-12 text-center">
+      <div className="grid place-items-center rounded-sm border border-dashed bg-card px-6 py-12 text-center">
         <span className="grid size-11 place-items-center rounded-full bg-primary-soft text-primary">
           <CalendarDays className="size-5" aria-hidden />
         </span>

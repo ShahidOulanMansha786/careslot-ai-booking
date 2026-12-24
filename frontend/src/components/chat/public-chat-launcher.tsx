@@ -35,7 +35,7 @@ export function PublicChatLauncher({ waitFor }: { waitFor?: string }) {
         role="dialog"
         aria-label="Booking assistant"
         className={cn(
-          'w-[calc(100vw-2rem)] origin-bottom-right rounded-2xl border bg-card p-5 shadow-xl transition-[opacity,transform] duration-200 sm:w-80',
+          'w-[calc(100vw-2rem)] origin-bottom-right rounded-sm border bg-card p-5 shadow-xl transition-[opacity,transform] duration-200 sm:w-80',
           open ? 'scale-100 opacity-100' : 'pointer-events-none invisible scale-95 opacity-0',
         )}
       >

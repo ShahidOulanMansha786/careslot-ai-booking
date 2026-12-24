@@ -40,15 +40,12 @@ export function MessageBubble(props: Props) {
             mine ? 'rounded-br-md bg-ballpoint text-white' : 'rounded-bl-md bg-muted',
             message.delivery === 'sending' && 'opacity-70',
             message.delivery === 'failed' && 'bg-destructive-soft text-destructive',
-            meta.appointmentId && 'bg-success-soft text-foreground',
+            meta.appointmentId && 'bg-stamp-soft text-foreground',
           )}
         >
           <span className="sr-only">{mine ? 'You said: ' : 'Assistant said: '}</span>
           {meta.appointmentId && (
-            <CheckCircle2
-              className="mr-1.5 inline size-4 -translate-y-px text-success"
-              aria-hidden
-            />
+            <CheckCircle2 className="mr-1.5 inline size-4 -translate-y-px text-stamp" aria-hidden />
           )}
           {message.content}
         </div>

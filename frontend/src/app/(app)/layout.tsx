@@ -10,7 +10,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <RequireSession>
         <ChatProvider>
           <div className="flex flex-1 flex-col sm:px-6 sm:pt-6 sm:pb-10">
-            <main className="ruled sheet mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:rounded-sm sm:px-10 sm:py-10">
+            <main className="ruled sheet mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-28 sm:rounded-sm sm:px-10 sm:py-10">
               {children}
             </main>
           </div>

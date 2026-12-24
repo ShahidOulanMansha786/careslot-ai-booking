@@ -18,7 +18,7 @@ export default function AppointmentsPage() {
     <div className="space-y-6">
       <h1 className="font-letterhead text-4xl text-letterhead-deep sm:text-5xl">My appointments</h1>
 
-      <div role="tablist" aria-label="Appointments" className="inline-flex rounded-lg bg-muted p-1">
+      <div role="tablist" aria-label="Appointments" className="inline-flex rounded-sm bg-muted p-1">
         {TABS.map((tab) => (
           <button
             key={tab.scope}

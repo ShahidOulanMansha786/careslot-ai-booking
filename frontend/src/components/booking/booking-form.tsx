@@ -157,7 +157,7 @@ export function BookingForm({
         />
       </div>
 
-      <div className="sticky bottom-0 -mx-4 border-t bg-card/95 px-4 py-4 backdrop-blur sm:static sm:mx-0 sm:rounded-xl sm:border sm:px-5">
+      <div className="sticky bottom-0 -mx-4 border-t bg-card/95 px-4 py-4 backdrop-blur sm:static sm:mx-0 sm:rounded-sm sm:border sm:px-5">
         {error && <Alert className="mb-3">{error}</Alert>}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm" aria-live="polite">

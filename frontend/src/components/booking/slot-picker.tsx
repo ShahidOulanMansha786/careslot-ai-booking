@@ -55,7 +55,7 @@ export function SlotPicker(props: SlotPickerProps) {
 
   if (!availability || availability.slots.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed px-4 py-8 text-center">
+      <div className="flex flex-col items-center gap-3 rounded-sm border border-dashed px-4 py-8 text-center">
         <CalendarX2 className="size-6 text-muted-foreground" aria-hidden />
         <p className="text-sm text-muted-foreground">
           {availability?.closed
