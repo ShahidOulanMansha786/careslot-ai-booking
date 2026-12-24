@@ -1,0 +1,35 @@
+# Assessment brief (private, not part of the project)
+*.pdf
+
+# Dependencies
+node_modules/
+
+# Builds
+.next/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Tests and video output
+playwright-report/
+test-results/
+video/out/
+video/recordings/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
