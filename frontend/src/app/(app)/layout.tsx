@@ -1,7 +1,7 @@
 import { AppHeader } from '@/components/layout/app-header';
 import { RequireSession } from '@/components/layout/require-session';
 
-export default function DashboardLayout({ children }: LayoutProps<'/dashboard'>) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AppHeader />

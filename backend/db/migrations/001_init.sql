@@ -15,6 +15,7 @@ CREATE TABLE businesses (
   name        text NOT NULL CHECK (length(name) BETWEEN 1 AND 200),
   slug        text NOT NULL UNIQUE CHECK (slug ~ '^[a-z0-9-]{2,60}$'),
   timezone    text NOT NULL DEFAULT 'UTC',
+  currency    char(3) NOT NULL DEFAULT 'PKR' CHECK (currency ~ '^[A-Z]{3}$'),
   created_at  timestamptz NOT NULL DEFAULT now(),
   updated_at  timestamptz NOT NULL DEFAULT now()
 );

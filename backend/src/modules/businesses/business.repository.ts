@@ -1,7 +1,7 @@
 import type { PublicBusiness } from '@careslot/shared';
 import { pool } from '../../db/pool';
 
-const COLUMNS = 'id, name, slug, timezone';
+const COLUMNS = 'id, name, slug, timezone, currency';
 
 export async function findBusinessBySlug(slug: string): Promise<PublicBusiness | null> {
   const { rows } = await pool.query<PublicBusiness>(

@@ -1,5 +1,6 @@
 -- Demo data. Safe to run many times (fixed ids + ON CONFLICT DO NOTHING).
 -- Demo login: demo@careslot.test / Demo@1234
+-- Prices are in the smallest currency unit (paisa): 250000 = Rs 2,500.
 
 BEGIN;
 
@@ -22,17 +23,17 @@ ON CONFLICT DO NOTHING;
 
 INSERT INTO services (id, business_id, name, description, duration_min, price_cents) VALUES
   ('a0000000-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111',
-   'General Checkup', 'Routine health check with a general doctor.', 30, 4000),
+   'General Checkup', 'Routine health check with a general doctor.', 30, 250000),
   ('a0000000-0000-4000-8000-000000000002', '11111111-1111-4111-8111-111111111111',
-   'Dental Cleaning', 'Scale and polish by a dental hygienist.', 45, 6000),
+   'Dental Cleaning', 'Scale and polish by a dental hygienist.', 45, 400000),
   ('a0000000-0000-4000-8000-000000000003', '11111111-1111-4111-8111-111111111111',
-   'Consultation', 'Short talk with a doctor about one concern.', 20, 2500),
+   'Consultation', 'Short talk with a doctor about one concern.', 20, 150000),
   ('a0000000-0000-4000-8000-000000000004', '11111111-1111-4111-8111-111111111111',
-   'Vaccination', 'Flu and travel vaccines.', 15, 2000),
+   'Vaccination', 'Flu and travel vaccines.', 15, 120000),
   ('a0000000-0000-4000-8000-000000000005', '11111111-1111-4111-8111-111111111111',
-   'Eye Exam', 'Vision test and eye health check.', 30, 3500),
+   'Eye Exam', 'Vision test and eye health check.', 30, 200000),
   ('b0000000-0000-4000-8000-000000000001', '22222222-2222-4222-8222-222222222222',
-   'Teeth Whitening', NULL, 60, 15000)
+   'Teeth Whitening', NULL, 60, 1500000)
 ON CONFLICT (id) DO NOTHING;
 
 -- Same email in two clinics is allowed: email is unique per business, not globally.

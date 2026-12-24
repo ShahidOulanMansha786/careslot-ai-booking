@@ -124,7 +124,7 @@ Base path: `/api/v1`
 | Area         | Endpoints                                                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | Auth         | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`                                                 |
-| Catalog      | `GET /services`, `GET /availability?serviceId=&date=`                                                                          |
+| Catalog      | `GET /clinic` (time zone, currency, hours, services), `GET /availability?serviceId=&date=&excludeId=`                          |
 | Appointments | `POST /appointments`, `GET /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`, `POST /appointments/:id/cancel` |
 | Chat         | `POST /chat/sessions`, `GET /chat/sessions`, `GET /chat/sessions/:id/messages`, `POST /chat/sessions/:id/messages`             |
 | Health       | `GET /healthz`                                                                                                                 |

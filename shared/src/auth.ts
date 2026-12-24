@@ -51,6 +51,7 @@ export interface PublicBusiness {
   name: string;
   slug: string;
   timezone: string;
+  currency: string;
 }
 
 export interface SessionResponse {

@@ -7,6 +7,12 @@ export type ErrorCode =
   | 'FORBIDDEN'
   | 'NOT_FOUND'
   | 'CONFLICT'
+  | 'INVALID_SERVICE'
+  | 'SLOT_IN_PAST'
+  | 'SLOT_TOO_FAR'
+  | 'OUTSIDE_HOURS'
+  | 'SLOT_TAKEN'
+  | 'NOT_CANCELLABLE'
   | 'RATE_LIMITED'
   | 'AI_UNAVAILABLE'
   | 'INTERNAL';

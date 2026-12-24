@@ -8,6 +8,7 @@ const business = {
   name: 'Test Clinic',
   slug: 'careslot-clinic',
   timezone: 'Asia/Karachi',
+  currency: 'PKR',
 };
 const user = {
   id: 'u1',

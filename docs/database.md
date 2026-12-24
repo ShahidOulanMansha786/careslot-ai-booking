@@ -77,7 +77,7 @@ INSERT INTO businesses (id, name, slug, timezone)
 VALUES ('11111111-1111-4111-8111-111111111111', 'CareSlot Family Clinic', 'careslot-clinic', 'Asia/Karachi');
 
 INSERT INTO services (business_id, name, duration_min, price_cents)
-VALUES ('11111111-1111-4111-8111-111111111111', 'Dental Cleaning', 45, 6000);
+VALUES ('11111111-1111-4111-8111-111111111111', 'Dental Cleaning', 45, 400000); -- Rs 4,000 (in paisa)
 
 INSERT INTO appointments (business_id, user_id, service_id, starts_at, ends_at, status, source)
 VALUES ('11111111-1111-4111-8111-111111111111', 'c0000000-0000-4000-8000-000000000001',

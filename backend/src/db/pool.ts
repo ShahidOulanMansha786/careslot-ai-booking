@@ -2,6 +2,9 @@ import pg from 'pg';
 import { env } from '../config/env';
 import { logger } from '../lib/logger';
 
+const TIMESTAMPTZ_OID = 1184;
+pg.types.setTypeParser(TIMESTAMPTZ_OID, (value) => new Date(value).toISOString());
+
 export const pool = new pg.Pool({
   connectionString: env.DATABASE_URL,
   max: env.DB_POOL_MAX,
