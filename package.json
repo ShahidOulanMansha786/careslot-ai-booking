@@ -19,7 +19,10 @@
     "test": "npm run test --workspaces --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:up": "docker compose up -d db"
+    "db:up": "docker compose up -d --wait db",
+    "db:migrate": "npm run db:migrate --workspace @careslot/api",
+    "db:seed": "npm run db:seed --workspace @careslot/api",
+    "db:reset": "docker compose down -v && docker compose up -d --wait db && npm run db:migrate && npm run db:seed"
   },
   "devDependencies": {
     "concurrently": "^9.2.0",

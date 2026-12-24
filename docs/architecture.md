@@ -115,7 +115,7 @@ The patient can also open the form at any time with **"Use a form instead"**.
 - **Times are stored in UTC** (`timestamptz`). Each clinic has a time zone, used for "today", "tomorrow" and opening hours.
 - **Free slots** = opening hours minus booked times, in 15-minute steps, long enough for the chosen service.
 
-Full details (SQL, indexes, performance notes) will be in `database.md`.
+Full details (SQL, rules, indexes, performance notes): [database.md](database.md).
 
 ## 7. API overview
 

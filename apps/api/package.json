@@ -9,13 +9,17 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:migrate": "tsx --env-file-if-exists=../../.env src/db/cli.ts migrate",
+    "db:seed": "tsx --env-file-if-exists=../../.env src/db/cli.ts seed"
   },
   "dependencies": {
     "@careslot/shared": "*",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
-    "cors": "^2.8.5",
+    "pg": "^8.23.1",
     "pino": "^9.9.0",
     "pino-http": "^10.5.0",
     "zod": "^4.1.0"
@@ -25,6 +29,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/node": "^22.18.0",
+    "@types/pg": "^8.23.1",
     "@types/supertest": "^6.0.3",
     "eslint": "^9.35.0",
     "pino-pretty": "^13.1.0",

@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { pinoHttp } from 'pino-http';
 import { env } from './config/env';
+import { pingDb } from './db/pool';
 import { logger } from './lib/logger';
 import { errorHandler, notFoundHandler } from './middleware/error-handler';
 
@@ -27,8 +28,11 @@ export function createApp() {
   app.use(cors({ origin: env.CLIENT_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '100kb' }));
 
-  app.get('/api/v1/healthz', (_req, res) => {
-    res.json({ status: 'ok' });
+  app.get('/api/v1/healthz', async (_req, res) => {
+    const dbUp = await pingDb();
+    res
+      .status(dbUp ? 200 : 503)
+      .json({ status: dbUp ? 'ok' : 'degraded', db: dbUp ? 'up' : 'down' });
   });
 
   app.use(notFoundHandler);
