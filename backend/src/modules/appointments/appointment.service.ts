@@ -13,6 +13,8 @@ import type { SessionClaims } from '../../lib/session';
 import { businessTimezone, requireService } from '../catalog/catalog.service';
 import { fitsOpeningHours } from '../catalog/catalog.repository';
 import { emitToUser } from '../chat/chat-events';
+import { recordChatBooking } from '../chat/chat.service';
+import { logger } from '../../lib/logger';
 import * as repo from './appointment.repository';
 
 const DAY_MS = 86_400_000;
@@ -96,6 +98,14 @@ export async function createAppointment(
       sessionId: input.chatSessionId,
       appointment,
     });
+    if (input.chatSessionId) {
+      // The booking already succeeded; a failed chat note must not turn it into an error
+      await recordChatBooking(
+        input.chatSessionId,
+        appointment,
+        await businessTimezone(claims.businessId),
+      ).catch((err) => logger.warn({ err }, 'could not post booking to chat'));
+    }
     return appointment;
   } catch (err) {
     if (pgErrorOf(err).code === PG.EXCLUSION_VIOLATION) throw slotTaken();

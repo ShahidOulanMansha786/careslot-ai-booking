@@ -25,6 +25,7 @@ Each decision: what we chose, why, and what we give up.
 - **Choice:** `mistral-small-latest`, JSON mode, low temperature. Code depends on an `LlmProvider` interface.
 - **Why:** The assessment recommends Mistral (free key). The interface lets us switch to Groq or another provider with one env variable, and makes tests easy with a fake provider.
 - **Tradeoff:** A small extra layer of code.
+- **Extra:** If both keys are set, the second provider is a backup. This already helped in testing: the Mistral account returned 402 (no active plan) and Groq answered instead.
 
 ## 5. Form fallback
 

@@ -1,4 +1,11 @@
-import type { ChatHistory, ChatMessage, ChatSession, SendMessageResult } from '@careslot/shared';
+import type {
+  Appointment,
+  ChatHistory,
+  ChatMessage,
+  ChatSession,
+  SendMessageResult,
+} from '@careslot/shared';
+import { clinicNow, dayLabel, formatTimeLabel } from '../../lib/clinic-time';
 import { AppError } from '../../lib/app-error';
 import { logger } from '../../lib/logger';
 import type { SessionClaims } from '../../lib/session';
@@ -56,6 +63,20 @@ export async function assertSessionAccess(claims: SessionClaims, sessionId: stri
   await requireSession(claims, sessionId);
 }
 
+// Replies for one chat run one after another, so two quick messages never race on the same draft.
+// In-memory, so it covers one API instance (see known limits in the docs).
+const replyQueues = new Map<string, Promise<unknown>>();
+
+function enqueue<T>(sessionId: string, task: () => Promise<T>): Promise<T> {
+  const previous = replyQueues.get(sessionId) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(task);
+  replyQueues.set(sessionId, next);
+  void next.finally(() => {
+    if (replyQueues.get(sessionId) === next) replyQueues.delete(sessionId);
+  });
+  return next;
+}
+
 async function reply(claims: SessionClaims, sessionId: string): Promise<ChatMessage[]> {
   emitToSession(sessionId, 'assistant:typing', { sessionId, typing: true });
   try {
@@ -101,7 +122,7 @@ export async function sendMessage(
     clientId: input.clientId,
   });
   emitToSession(sessionId, 'message:new', message);
-  return { message, replies: reply(claims, sessionId) };
+  return { message, replies: enqueue(sessionId, () => reply(claims, sessionId)) };
 }
 
 export async function sendMessageAndWait(
@@ -111,4 +132,20 @@ export async function sendMessageAndWait(
 ): Promise<SendMessageResult> {
   const { message, replies } = await sendMessage(claims, sessionId, input);
   return { message, replies: await replies };
+}
+
+// Called after a booking made from this chat, so the conversation shows the result
+export async function recordChatBooking(
+  sessionId: string,
+  appointment: Appointment,
+  timezone: string,
+): Promise<void> {
+  const local = clinicNow(timezone, new Date(appointment.startsAt));
+  const day = dayLabel(local.date, clinicNow(timezone).date);
+  const text = `Booked! ${appointment.service.name}, ${day} at ${formatTimeLabel(appointment.startsAt, timezone)}. You'll find it on your dashboard. Anything else I can help with?`;
+  await repo.updateDraft(sessionId, {});
+  const message = await repo.insertMessage(sessionId, 'assistant', text, {
+    appointmentId: appointment.id,
+  });
+  emitToSession(sessionId, 'message:new', message);
 }

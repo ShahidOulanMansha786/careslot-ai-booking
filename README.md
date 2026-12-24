@@ -18,6 +18,7 @@ AI-assisted appointment booking for clinics. Patients chat with an assistant (or
 
 - [Architecture](docs/architecture.md)
 - [Database](docs/database.md)
+- [AI assistant](docs/ai.md)
 - [User flows](docs/user-flows.md)
 - [Key decisions and tradeoffs](docs/decisions.md)
 

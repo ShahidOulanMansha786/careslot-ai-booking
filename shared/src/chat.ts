@@ -13,11 +13,14 @@ export interface BookingDraftData {
   time?: string;
   startsAt?: string;
   notes?: string;
+  /** Internal: how many unclear messages in a row. Two means switch to the form. */
+  unclearTurns?: number;
 }
 
 export interface ChatMessageMeta {
   clientId?: string;
   slots?: Slot[];
+  suggestions?: string[];
   draft?: BookingDraftData;
   confirm?: boolean;
   fallback?: boolean;

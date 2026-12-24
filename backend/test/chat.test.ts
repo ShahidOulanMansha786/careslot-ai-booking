@@ -184,3 +184,27 @@ describe('chat over Socket.IO', () => {
     expect(res).toMatchObject({ ok: false, error: { code: 'VALIDATION_FAILED' } });
   });
 });
+
+describe('reply order', () => {
+  it('answers two quick messages one after another, in order', async () => {
+    const { setAssistant, sendMessageAndWait } = await import('../src/modules/chat/chat.service');
+    const running: string[] = [];
+    let active = 0;
+    let maxActive = 0;
+    setAssistant(async ({ history }) => {
+      active++;
+      maxActive = Math.max(maxActive, active);
+      await new Promise((r) => setTimeout(r, 30));
+      running.push(history.length ? 'x' : 'y');
+      active--;
+      return { content: 'ok' };
+    });
+    const claims = { userId: 'u1', businessId: 'b1', role: 'patient' as const };
+    await Promise.all([
+      sendMessageAndWait(claims, SESSION_ID, { text: 'one' }),
+      sendMessageAndWait(claims, SESSION_ID, { text: 'two' }),
+    ]);
+    expect(maxActive).toBe(1);
+    expect(running).toHaveLength(2);
+  });
+});

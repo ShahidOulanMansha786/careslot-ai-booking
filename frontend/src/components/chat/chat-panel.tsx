@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { BookingDraftData } from '@careslot/shared';
 import { Bot, CalendarPlus, Loader2, SquarePen, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { BookingForm } from '@/components/booking/booking-form';
+import { BookingForm, type BookingDraft } from '@/components/booking/booking-form';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -26,10 +27,40 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
   const { state, connection, sendError, send, retry, newChat, reload } = useChat();
   const clinic = useClinic();
   const [formOpen, setFormOpen] = useState(false);
+  const [formDraft, setFormDraft] = useState<BookingDraft | undefined>();
   const listRef = useRef<HTMLUListElement>(null);
   const timezone = clinic.data?.timezone ?? 'UTC';
   const onlyWelcome =
     state.messages.length <= 1 && state.messages.every((m) => m.role === 'assistant');
+
+  const lastAssistantId = useMemo(
+    () => [...state.messages].reverse().find((m) => m.role === 'assistant')?.id,
+    [state.messages],
+  );
+  // A confirm card counts as booked once a later message reports the appointment
+  const bookedAfter = useMemo(() => {
+    const ids = new Set<string>();
+    let seenBooking = false;
+    for (const m of [...state.messages].reverse()) {
+      if (m.metadata.appointmentId) seenBooking = true;
+      if (seenBooking && m.metadata.confirm) ids.add(m.id);
+    }
+    return ids;
+  }, [state.messages]);
+
+  const openForm = (draft?: BookingDraftData) => {
+    setFormDraft(
+      draft
+        ? {
+            serviceId: draft.serviceId,
+            date: draft.date,
+            startsAt: draft.startsAt,
+            notes: draft.notes,
+          }
+        : undefined,
+    );
+    setFormOpen(true);
+  };
 
   useEffect(() => {
     listRef.current?.lastElementChild?.scrollIntoView({ block: 'end', behavior: 'smooth' });
@@ -96,8 +127,12 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
                   key={m.id}
                   message={m}
                   timezone={timezone}
+                  chatSessionId={state.session?.id}
+                  active={m.id === lastAssistantId && !state.typing}
+                  booked={bookedAfter.has(m.id)}
                   onRetry={retry}
-                  onOpenForm={() => setFormOpen(true)}
+                  onSend={send}
+                  onOpenForm={openForm}
                 />
               ))}
             </ul>
@@ -129,7 +164,7 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
         <Composer disabled={state.status !== 'ready'} onSend={send} />
         <button
           type="button"
-          onClick={() => setFormOpen(true)}
+          onClick={() => openForm()}
           className="inline-flex items-center gap-1.5 px-1 text-xs text-muted-foreground hover:text-foreground"
         >
           <CalendarPlus className="size-3.5" aria-hidden />
@@ -144,6 +179,8 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
           className="sm:max-w-2xl"
         >
           <BookingForm
+            key={JSON.stringify(formDraft ?? {})}
+            initial={formDraft}
             source="chat"
             chatSessionId={state.session?.id}
             onBooked={(a) => {

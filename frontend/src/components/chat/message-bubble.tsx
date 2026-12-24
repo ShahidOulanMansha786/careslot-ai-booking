@@ -1,24 +1,33 @@
 'use client';
 
-import { AlertCircle, Bot, CalendarPlus, RotateCw } from 'lucide-react';
+import { AlertCircle, Bot, CalendarPlus, CheckCircle2, RotateCw } from 'lucide-react';
+import type { BookingDraftData } from '@careslot/shared';
 import { Button } from '@/components/ui/button';
+import { formatTime } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
+import { BookingConfirmCard } from './booking-confirm-card';
 import type { UiMessage } from './chat-state';
 
 interface Props {
   message: UiMessage;
   timezone: string;
+  chatSessionId?: string;
+  /** Only the newest assistant message has working buttons */
+  active: boolean;
+  booked: boolean;
   onRetry: (message: UiMessage) => void;
-  onOpenForm: () => void;
+  onSend: (text: string) => void;
+  onOpenForm: (draft?: BookingDraftData) => void;
 }
 
-export function MessageBubble({ message, timezone, onRetry, onOpenForm }: Props) {
+const chip =
+  'rounded-full border border-primary/30 bg-card px-3 py-1.5 text-sm text-primary transition-colors hover:bg-primary-soft disabled:pointer-events-none disabled:opacity-50';
+
+export function MessageBubble(props: Props) {
+  const { message, timezone, chatSessionId, active, booked, onRetry, onSend, onOpenForm } = props;
   const mine = message.role === 'user';
-  const time = new Intl.DateTimeFormat('en-US', {
-    timeZone: timezone,
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(new Date(message.createdAt));
+  const meta = message.metadata;
+  const time = formatTime(message.createdAt, timezone);
 
   return (
     <li className={cn('flex gap-2', mine ? 'justify-end' : 'justify-start')}>
@@ -27,21 +36,79 @@ export function MessageBubble({ message, timezone, onRetry, onOpenForm }: Props)
           <Bot className="size-4" aria-hidden />
         </span>
       )}
-      <div className={cn('flex max-w-[82%] flex-col gap-1', mine && 'items-end')}>
+      <div className={cn('flex max-w-[85%] flex-col gap-2', mine && 'items-end')}>
         <div
           className={cn(
-            'rounded-2xl px-3.5 py-2 text-sm leading-relaxed whitespace-pre-wrap break-words',
+            'rounded-2xl px-3.5 py-2 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap',
             mine ? 'rounded-br-md bg-primary text-primary-foreground' : 'rounded-bl-md bg-muted',
             message.delivery === 'sending' && 'opacity-70',
             message.delivery === 'failed' && 'bg-destructive-soft text-destructive',
+            meta.appointmentId && 'bg-success-soft text-foreground',
           )}
         >
           <span className="sr-only">{mine ? 'You said: ' : 'Assistant said: '}</span>
+          {meta.appointmentId && (
+            <CheckCircle2
+              className="mr-1.5 inline size-4 -translate-y-px text-success"
+              aria-hidden
+            />
+          )}
           {message.content}
         </div>
 
-        {message.metadata.fallback && (
-          <Button variant="outline" size="sm" onClick={onOpenForm}>
+        {meta.slots && meta.slots.length > 0 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Free times">
+            {meta.slots.map((slot) => {
+              const label = formatTime(slot.startsAt, timezone);
+              return (
+                <button
+                  key={slot.startsAt}
+                  type="button"
+                  className={chip}
+                  disabled={!active}
+                  onClick={() => onSend(label)}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {meta.suggestions && meta.suggestions.length > 0 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Suggestions">
+            {meta.suggestions.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={chip}
+                disabled={!active}
+                onClick={() => onSend(s)}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {meta.confirm && meta.draft && (
+          <BookingConfirmCard
+            draft={meta.draft}
+            chatSessionId={chatSessionId}
+            active={active}
+            booked={booked}
+            onChange={() => onOpenForm(meta.draft)}
+            onAskOtherTimes={() => onSend('That time is taken. Show me other times.')}
+          />
+        )}
+
+        {meta.fallback && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={() => onOpenForm(meta.draft)}
+          >
             <CalendarPlus aria-hidden />
             Open booking form
           </Button>
