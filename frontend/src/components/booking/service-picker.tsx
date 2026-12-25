@@ -14,7 +14,7 @@ interface ServicePickerProps {
 
 export function ServicePicker({ services, currency, value, onChange }: ServicePickerProps) {
   return (
-    <div role="radiogroup" aria-label="Service" className="grid gap-3 sm:grid-cols-2">
+    <div role="radiogroup" aria-label="Service" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {services.map((s) => {
         const selected = s.id === value;
         return (

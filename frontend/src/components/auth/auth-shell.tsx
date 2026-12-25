@@ -11,7 +11,7 @@ export function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-2">
+    <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
       <aside className="relative hidden flex-col justify-between bg-linen px-14 py-12 lg:flex">
         <Logo />
         <div className="mx-auto w-full max-w-md">

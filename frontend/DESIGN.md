@@ -1,337 +1,331 @@
 ---
 name: CareSlot Family Clinic
-description: Book a clinic visit in one message, written on the clinic's own letterhead pad.
+description: A boutique clinic front desk on the web. Warm ivory, deep forest green, and one calm way to book.
 colors:
-  desk: '#e8edf1'
-  paper: '#fbfcfe'
-  slip-white: '#ffffff'
-  rule: '#d6e2ee'
-  rule-strong: '#b9cbdd'
-  letterhead: '#0f5257'
-  letterhead-deep: '#0a3a3e'
-  letterhead-soft: '#e2eeee'
-  ballpoint: '#1f3fbf'
-  stamp: '#5b3fa8'
-  stamp-soft: '#efeaf9'
-  pencil: '#5d6f75'
-  ink: '#142629'
-  muted: '#edf2f6'
-  destructive: '#b4232c'
-  destructive-soft: '#fbecec'
-  success: '#17704b'
+  ivory: "#faf7f2"
+  linen: "#f2ede5"
+  sand: "#e6dfd4"
+  sand-strong: "#d3c9ba"
+  card: "#ffffff"
+  forest: "#1f4a3d"
+  forest-deep: "#14342a"
+  forest-soft: "#e4ece7"
+  sage: "#6f8f7f"
+  clay: "#9a5a34"
+  clay-soft: "#f5e9df"
+  ink: "#1c2420"
+  stone: "#5f6862"
+  on-forest: "#fbf9f5"
+  destructive: "#b3261e"
+  destructive-soft: "#fbeceb"
 typography:
   display:
-    fontFamily: 'Gloock, Georgia, serif'
-    fontSize: '5.25rem'
-    fontWeight: 400
-    lineHeight: '96px'
-    letterSpacing: '-0.005em'
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "5rem"
+    fontWeight: 450
+    lineHeight: 1.02
+    letterSpacing: "-0.018em"
   headline:
-    fontFamily: 'Gloock, Georgia, serif'
-    fontSize: '3rem'
-    fontWeight: 400
-    lineHeight: '64px'
-    letterSpacing: '-0.005em'
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "3rem"
+    fontWeight: 450
+    lineHeight: 1.08
+    letterSpacing: "-0.018em"
   title:
-    fontFamily: 'Gloock, Georgia, serif'
-    fontSize: '1.5rem'
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "1.5rem"
+    fontWeight: 450
+    lineHeight: 1.25
+    letterSpacing: "-0.018em"
+  body-lead:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: '32px'
-    letterSpacing: '-0.005em'
+    lineHeight: 1.625
   body:
-    fontFamily: 'Geist, system-ui, sans-serif'
-    fontSize: '1rem'
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: '32px'
-    fontFeature: "'ss01', 'cv11'"
-  hand:
-    fontFamily: 'Kalam, cursive'
-    fontSize: '1.7rem'
-    fontWeight: 400
-    lineHeight: 1.375
+    lineHeight: 1.5
   label:
-    fontFamily: 'Geist, system-ui, sans-serif'
-    fontSize: '0.75rem'
-    fontWeight: 600
-    lineHeight: 1.33
-    letterSpacing: '0.14em'
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.25
 rounded:
-  sm: '4px'
-  md: '6px'
-  full: '9999px'
+  sm: "8px"
+  md: "12px"
+  lg: "14px"
+  xl: "18px"
+  2xl: "22px"
+  3xl: "28px"
+  full: "9999px"
 spacing:
-  ruling: '32px'
-  slip-gap: '8px'
-  sheet-gutter-mobile: '20px'
-  sheet-gutter-tablet: '40px'
-  sheet-gutter-desktop: '56px'
-  section: '64px'
-  section-lg: '96px'
+  gutter-phone: "20px"
+  gutter-wide: "32px"
+  section: "80px"
+  section-wide: "112px"
 components:
   button-primary:
-    backgroundColor: '{colors.letterhead}'
-    textColor: '{colors.paper}'
-    rounded: '{rounded.md}'
-    padding: '0 16px'
-    height: '40px'
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.on-forest}"
+    rounded: "{rounded.full}"
+    padding: "0 20px"
+    height: "44px"
   button-primary-hover:
-    backgroundColor: '{colors.letterhead-deep}'
+    backgroundColor: "{colors.forest-deep}"
   button-outline:
-    backgroundColor: '{colors.paper}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.md}'
-    padding: '0 16px'
-    height: '40px'
-  button-outline-hover:
-    backgroundColor: '{colors.muted}'
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.forest-deep}"
+    rounded: "{rounded.full}"
+    padding: "0 20px"
+    height: "44px"
+  button-ghost:
+    textColor: "{colors.forest-deep}"
+    rounded: "{rounded.full}"
+    padding: "0 20px"
+    height: "44px"
+  time-chip:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.forest-deep}"
+    rounded: "{rounded.full}"
+    padding: "0 20px"
+    height: "44px"
+  time-chip-selected:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.on-forest}"
+    rounded: "{rounded.full}"
+  service-chip:
+    backgroundColor: "{colors.linen}"
+    textColor: "{colors.forest-deep}"
+    rounded: "{rounded.full}"
+    padding: "0 14px"
+    height: "32px"
+  service-chip-selected:
+    backgroundColor: "{colors.forest-deep}"
+    textColor: "{colors.on-forest}"
   input:
-    backgroundColor: '{colors.paper}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.md}'
-    padding: '0 12px'
-    height: '40px'
-  slip:
-    backgroundColor: '{colors.slip-white}'
-    textColor: '{colors.letterhead}'
-    rounded: '{rounded.sm}'
-    height: '64px'
-  slip-selected:
-    backgroundColor: '{colors.stamp-soft}'
-    textColor: '{colors.stamp}'
-    rounded: '{rounded.sm}'
-  service-key-chip:
-    backgroundColor: '{colors.slip-white}'
-    textColor: '{colors.letterhead}'
-    rounded: '{rounded.full}'
-    padding: '0 12px'
-    height: '28px'
-  service-key-chip-active:
-    backgroundColor: '{colors.letterhead}'
-    textColor: '{colors.paper}'
-  chat-bubble-patient:
-    backgroundColor: '{colors.ballpoint}'
-    textColor: '{colors.slip-white}'
-    padding: '8px 14px'
-  chat-bubble-clinic:
-    backgroundColor: '{colors.muted}'
-    textColor: '{colors.ink}'
-    padding: '8px 14px'
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.xl}"
+    padding: "0 14px"
+    height: "44px"
+  card:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.2xl}"
+    padding: "20px"
+  panel:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.3xl}"
+    padding: "28px"
+  badge-success:
+    backgroundColor: "{colors.forest-soft}"
+    textColor: "{colors.forest}"
+    rounded: "{rounded.full}"
+    padding: "2px 8px"
+  nav-link-active:
+    backgroundColor: "{colors.forest-soft}"
+    textColor: "{colors.forest-deep}"
+    rounded: "{rounded.full}"
+    padding: "8px 16px"
 ---
 
 # Design System: CareSlot Family Clinic
 
 ## Overview
 
-**Creative North Star: "The Clinic Letterhead"**
+**Creative North Star: "The Boutique Front Desk"**
 
-Every screen is a sheet torn from the clinic's own pad. The sheet is cool white paper with pale blue lines at one fixed pitch. It sits on a grey-blue desk. The clinic's name is printed across the top in a sharp serif, in deep clinic teal, with a printed double rule under it. The patient's own words are in a ballpoint-blue handwriting. Free times are dashed tear-off slips. A booking only becomes real when the violet rubber stamp lands on it.
+CareSlot should feel like walking into a small private clinic with a good reception desk: warm light, soft materials, one calm person who knows the diary. It is not a hospital system and not a notebook. The page is warm ivory with linen bands. Deep forest green is the one strong colour and carries every action, every selected choice and every confirmed visit. A little clay marks small details, never a whole surface.
 
-The system is calm and paper-like. Depth comes from the sheet lifting off the desk and from photos clipped onto it, not from stacked cards. Colour is quiet: teal does the printing, blue is the patient's pen, and violet is kept for the one moment that matters, the confirmation. The world turned away from the usual clinic look: no teal gradient hero, no doctor stock photo set full width, no row of three feature cards.
+Type does most of the work. Newsreader, a soft optical serif, sets headings, and each big heading puts its key phrase in italic ("one message.", "the front desk"). Geist sets everything you read or tap. Shapes are soft: pill buttons and chips, large rounded cards, and one signature shape, the arch, which is a doorway. The arch frames the hero photo and forms the logo mark and the favicon.
 
-The same pad runs through both modes. On the landing page (Persuade) the sheet is generous: big letterhead display lines, one clipped photo per section, a working request line and real slips in the first view. In the app (Operate) the sheet is the same paper and ruling, but denser: smaller letterhead headings, slips as pickers and appointment entries, and the stamp on every confirmed visit.
+The system has two stances in one world. The landing page **Persuades**: big serif headlines, real photos in frames, wide spacing, one entrance moment. The app pages (login, signup, dashboard, appointments, booking, chat) **Operate**: same colours and shapes, but smaller type, denser lists, no entrance animation, and forest saved for what the patient can tap or has chosen.
 
 **Key Characteristics:**
-
-- One ruled sheet on a desk, with lines every 32px from masthead to footer.
-- Gloock letterhead for display and headings, Geist for everything you read and tap, Kalam for the patient's words and photo captions.
-- Dashed tear-off slips for free times, days, services and booked visits. Only the ink changes with state.
-- Violet stamp ink only for real confirmations and the selected state.
-- Photos are clipped prints with a paper clip and a handwritten caption.
+- Warm ivory page, linen bands, white cards with thin sand borders.
+- Forest green is the only strong colour; clay is a small accent only.
+- Newsreader display with italic emphasis on the key phrase; Geist for body and controls.
+- Pill buttons and chips; 2xl to 3xl rounded surfaces.
+- The arch (a doorway) as the signature shape.
+- Real photos, always framed, never under a scrim.
+- One entrance moment on the landing page, and none when reduced motion is on.
 
 ## Colors
 
-A cool paper palette: teal print, blue pen, violet stamp, and grey pencil on white.
+A warm, quiet palette: cream paper tones, one deep green voice, and a touch of terracotta.
 
 ### Primary
-
-- **Letterhead Teal** (letterhead): the printed voice of the clinic. Wordmark, double rules, primary buttons, slip text at rest, the active service key chip, the date block on a highlighted visit.
-- **Deep Letterhead** (letterhead-deep): display lines and headings on the sheet, fee table figures, and the hover state of primary buttons.
-- **Letterhead Wash** (letterhead-soft): soft fill for nav hover, the active app nav item, the date block on ordinary visit entries, and info badges such as "Booked in chat".
+- **Forest** (`forest`): primary buttons, selected time chips, selected days, the patient's own chat bubbles, the confirmed seal, focus rings and the line "Booked. See you then." It is the colour of action and of a choice that has been made.
+- **Deep Forest** (`forest-deep`): headings and strong text, the hover state of primary buttons, the selected service chip, and the landing footer band.
+- **Forest Mist** (`forest-soft`): a quiet forest tint for the active nav pill, success badges, step number discs on the booking form, and a booked message in chat.
 
 ### Secondary
-
-- **Ballpoint Blue** (ballpoint): the patient's own pen. The request line text and its underline, photo captions, the demo note, the patient's chat bubbles, the text caret and the focus ring.
-
-### Tertiary
-
-- **Stamp Violet** (stamp): rubber-stamp ink. The CONFIRMED stamp, the selected slip, slip hover, the cross in the monogram, the handwritten "closed" on the hours card, and text selection (at 22%).
-- **Stamp Wash** (stamp-soft): the fill of a selected slip. Never used on its own.
+- **Clay** (`clay`): small accents only. Icons inside pills and cards (the clock on the hours pill, the sparkle in the request box, the calendar icon on the confirm card), the dots beside the how-it-works steps, and the word "Closed" in opening hours.
+- **Clay Blush** (`clay-soft`): text selection background. Nothing else.
 
 ### Neutral
-
-- **Desk** (desk): the surface behind the sheet. The page background everywhere.
-- **Pad Paper** (paper): the sheet itself, mastheads, inputs and outline buttons.
-- **Slip White** (slip-white): pure white for slips and clipped prints, so they read as separate paper laid on the pad.
-- **Pad Rule** (rule): the ruling lines, default borders and table row lines.
-- **Strong Rule** (rule-strong): input borders, unselected chip borders and the scrollbar.
-- **Pencil** (pencil): secondary text, hints, legends, table headers, the paper clip's grey family.
-- **Ink** (ink): main body text.
-- **Muted** (muted): the clinic's chat bubbles, skeletons, outline button hover.
-- **Destructive** (destructive) and **Destructive Wash** (destructive-soft): cancel actions, failed messages and form errors.
-- **Success** (success): only short plain-text lines next to a stamp, such as "Booked". Never a fill, badge or pill.
+- **Ivory** (`ivory`): the page background and the browser theme colour. Also the inner surface of the sample chat.
+- **Linen** (`linen`): full-width bands (how it works, the auth side panel), unselected service chips, skeletons, the date tile on a normal appointment card, and ghost hover.
+- **Sand** (`sand`): default borders and dividers on cards, tables and headers.
+- **Strong Sand** (`sand-strong`): borders on inputs, pills and unselected chips, where the edge must be seen.
+- **White Card** (`card`): cards, inputs, dialogs, the chat panel.
+- **Ink** (`ink`): plain body text.
+- **Stone** (`stone`): secondary text: lead paragraphs, hints, meta lines, unselected nav links, placeholders.
+- **Sage** (`sage`): the typing dots only.
+- **Destructive Red** (`destructive`, `destructive-soft`): errors, cancelled badges and the cancel action. Never decorative.
 
 ### Named Rules
+**The One Voice Rule.** Forest is the only strong colour on any screen. If something needs to stand out and it is not an action, a choice or a confirmation, it does not get forest.
 
-**The Stamp Ink Rule.** Violet means confirmed or chosen. It appears on the stamp, on a selected or hovered slip, and nowhere as decoration. If nothing on the screen is confirmed or chosen, the screen has almost no violet.
+**The Clay Pinch Rule.** Clay is for small things: an icon, a dot, a single word. Never a button fill, a band, a heading or a large area.
 
-**The Two Pens Rule.** Teal is the clinic printing; blue is the patient writing. Text the patient typed or would write is ballpoint blue. Text the clinic says is teal or ink.
+**The Stone Rule.** Secondary text is stone, not a lighter grey and not a tint of forest. Stone on ivory is the lightest text allowed.
 
 ## Typography
 
-**Display Font:** Gloock (with Georgia, serif)
-**Body Font:** Geist (with system-ui, sans-serif)
-**Hand Font:** Kalam (with cursive)
+**Display Font:** Newsreader (with Georgia, serif), optical sizing on, normal and italic.
+**Body Font:** Geist (with system-ui, sans-serif).
 
-**Character:** A sharp, high-contrast letterhead serif sets the clinic's voice, a clean sans keeps forms and times easy to read, and a loose ballpoint hand carries the patient's words. The three never swap roles.
+**Character:** A soft, bookish serif for the clinic's voice, paired with a clean, neutral sans for everything practical. The serif speaks; the sans works.
 
 ### Hierarchy
-
-- **Display** (Gloock 400, 2.75rem on phones, 3.75rem on tablets, 5.25rem on desktop; line height 64px, 64px, 96px): the one opening line of the landing page. Max about 13 characters wide per line.
-- **Headline** (Gloock 400, 2.25rem rising to 3rem; line height 48px or 64px): section titles on the landing page ("How a booking is written", "Schedule of fees") and page titles in the app ("Hi Demo", "My appointments").
-- **Title** (Gloock 400, 1.25rem to 1.875rem): small letterhead headings such as "Upcoming", "Clinic hours" and the step names in the worked example.
-- **Body** (Geist 400, 1rem, 32px line height on the pad; 0.875rem in dense app rows): all reading text, form text and slip text. Slip and table figures use tabular numbers.
-- **Hand** (Kalam 400, 1.25rem to 1.7rem in the request line, 1.125rem for captions, 1.5rem for pen notes): the patient's words, photo captions, the demo note and short pen lines on the sign-in sheet. Always ballpoint blue, except the handwritten "closed" on the hours card, which is stamp violet.
-- **Label** (Geist 600, 0.75rem, 0.14em tracking, uppercase, pencil): functional labels only. Fieldset legends (Morning, Afternoon, Evening), table column heads and the "Family Clinic" line under the wordmark.
+- **Display** (450, 2.85rem on phones, 3.75rem at sm, 5rem at lg, line-height 1.02): the landing hero headline only. Max width about 14 characters per line.
+- **Headline** (450, 2.25rem on phones, 3rem at sm, line-height 1.08): landing section headings and the footer line. Auth page titles use 2.25rem to 2.75rem.
+- **Title** (450, 1.5rem to 1.875rem): dialog titles, booking form step headings, the opening hours card heading, the day number in the date tile. Service names in the fees table use 1.25rem.
+- **Body Lead** (400, 1.125rem, line-height 1.625, stone): the paragraph under a landing headline. Keep it to about 36rem wide.
+- **Body** (400, 0.875rem to 1rem): app text, chat messages, card meta lines, form text.
+- **Label** (500, 0.875rem): buttons, field labels, chip text, card titles in Geist. Small chips use 0.75rem.
 
 ### Named Rules
+**The Italic Turn Rule.** A big serif heading may put one key phrase in italic, usually the end of the sentence. One italic phrase per heading, never a whole heading, never body text.
 
-**The 32px Ruling Rule.** The pad is ruled every 32px, one pitch for the whole sheet. Text that sits on the ruling uses line heights that are whole multiples of 32px (32, 64, 96), or 48px where a headline wraps at half pitch. The masthead is 61px plus its 3px double rule, then a 32px info strip, so the first line of the page lands on a rule. New blocks placed straight on the ruling should keep this.
+**The Serif Speaks Rule.** Newsreader is for headings, names and the clinic's voice. Controls, labels, chip text and running text stay in Geist. Times and prices use tabular numbers.
 
-**The Pen Belongs to the Patient Rule.** Kalam is for the patient's own words and for short notes written on the pad: photo captions, the demo note, a pen line beside a headline. Never use it for buttons, navigation, headings, form labels or body copy.
+**The Plain Label Rule.** Labels sit in sentence case at weight 500. No small uppercase labels above headings and no wide letter spacing.
 
 ## Layout
 
-The page is a desk with one sheet on it. On the landing page the sheet is centred, max 1280px wide, with 24px of desk around it on tablets and 40px on desktop; on phones the sheet fills the screen. App pages use the same sheet at max 1152px under a sticky letterhead header.
+The landing page uses a 12-column grid inside a 1280px max width, with 20px side gutters on phones and 32px from sm up. Sections breathe: 80px top and bottom on phones, 112px at lg. Text and photo split about 7 to 5, and text columns often start at column 9 for a quiet asymmetry. Linen bands and a single sand rule separate sections, not boxes.
 
-Inside the sheet, side gutters are 20px on phones, 40px on tablets and 56px on desktop. Sections are 64px apart vertically on phones and 96px on desktop, which keeps them on the ruling. Landing sections use a 12-column grid: the first view is 7 columns of display line, request line and slips, beside 5 columns for one clipped photo. The dashboard is a two-column grid with a 400px chat panel on the right from 1024px up.
+App pages sit in a narrower 1152px container with 16px to 24px gutters and a denser vertical rhythm. The app header is sticky with a light ivory blur; on phones the nav moves to a second row of pill links.
 
-Slips sit in a grid of 3 columns on phones and 4 from 640px, with an 8px gap. Day slips scroll sideways in a single row with snap points.
+Every multi-column grid starts as one column on phones (`grid-cols-1`) and only splits at sm or lg, so long words or wide content cannot push the page sideways. Time chip grids are the one exception: 3 columns on phones and 4 from sm, because each chip is short and fixed in shape. Flex children that hold text use `min-w-0` so text truncates instead of widening the row.
 
-**Persuade stance (landing).** Generous and slow. One idea per section, a big letterhead line, one clipped photo, lots of ruled paper showing. The first view must hold a working action (the request line and real slips), not just a promise.
-
-**Operate stance (app).** Dense and direct. The same sheet and ruling, smaller letterhead titles, slips as pickers and visit entries, the chat panel beside the list. No decorative photos in the app pages.
+On the booking form, the summary and confirm button stick to the bottom of the screen on phones and become a normal rounded card from sm up.
 
 ## Elevation & Depth
 
-The system is flat on the sheet and lifted off the desk. The sheet casts one soft shadow onto the desk. Things laid on the sheet (clipped prints, the confirm slip in chat and in the worked example) cast a short, low shadow, like paper resting on paper. Slips at rest have no shadow; they are printed on the pad.
+Depth is soft and warm. Most surfaces are flat white on ivory with a thin sand border. Two shadows exist, both tinted with the ink and forest colours rather than plain black, so they read as warm light, not grey.
 
 ### Shadow Vocabulary
-
-- **Sheet lift** (`box-shadow: 0 1px 0 rgb(15 82 87 / 0.04), 0 18px 40px -18px rgb(10 58 62 / 0.22)`): the pad on the desk. Hours card too.
-- **Clipped print** (`box-shadow: 0 22px 45px -22px rgb(10 58 62 / 0.45), 0 2px 6px rgb(10 58 62 / 0.08)`): photos clipped to the sheet.
-- **Laid slip** (`box-shadow: 0 12px 24px -18px rgb(10 58 62 / 0.55)`): the booking confirm slip in chat and the worked-example slip.
-- **Slip lift on hover** (`box-shadow: 0 10px 20px -12px rgb(91 63 168 / 0.55)`): a landing slip lifts 2px with a faint violet shadow when hovered.
-- **Focus ring** (`box-shadow: 0 0 0 2px #fbfcfe, 0 0 0 4px #1f3fbf`): every focusable element, in ballpoint blue.
+- **Soft** (`box-shadow: 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)`): primary buttons, the request box at rest, small cards, the confirmed seal, card hover.
+- **Lift** (`box-shadow: 0 2px 4px rgb(28 36 32 / 0.04), 0 24px 48px -20px rgb(20 52 42 / 0.28)`): framed photos, the sample chat, dialogs, the chat panel, the chat launcher, a just-booked appointment card, and the request box while focused.
 
 ### Named Rules
+**The Two Shadows Rule.** Use soft or lift, nothing else. No hard offset shadows, no coloured glows, no stacked custom shadows.
 
-**The Paper on Paper Rule.** Only real pieces of paper get a shadow: the sheet, a clipped print, a laid slip. Panels, lists and form groups on the sheet stay flat and use rules or dashed borders instead.
+**The Earned Lift Rule.** Lift is for things that float above the page (photos, dialogs, the chat) or that just changed for the patient (a new booking). Ordinary list items stay soft or flat.
 
 ## Shapes
 
-Corners are almost square, like cut paper. Sheets, slips, the chat panel and the date block use a 4px corner. Buttons and inputs use 6px. Fully round shapes are kept for small things: service key chips, chat suggestion chips, the radio dot on a service slip, and the chat launcher.
+The form language is soft and round. The base radius is 14px, and the scale steps from 8px to 28px.
 
-Borders carry the meaning. A printed double rule (3px double, letterhead teal) marks the masthead, the app header and the start of major landing sections. Thin pad rules divide table rows and list items. Dashed borders (1.5px, letterhead teal at 55%) mean a tear-off slip. A solid border means that slip is chosen or important.
+- **Pills** (full radius): every button, time chip, service chip, suggestion chip, badge, nav link, the request box and the hours pill on the hero photo.
+- **Inputs and alerts** (18px): text fields, text areas, inline alerts and skeletons.
+- **Cards** (22px): appointment cards, service options, day tiles, the confirm card, chat bubbles, the date tile.
+- **Panels** (28px): the sample chat, the opening hours card, dialogs, the chat panel and the framed waiting-room photo. On phones, dialogs open as bottom sheets with only the top corners rounded.
+- **Chat bubbles** keep one small corner (6px) on the speaker's side: bottom right for the patient, bottom left for the clinic.
+- **The arch** (top corners fully round, bottom corners 22px): the doorway. It frames the hero and auth photos and is the inside of the logo mark and favicon (a forest rounded square with an ivory doorway and a forest cross).
 
-Clipped prints are tilted a little (1.2 degrees right or 1.4 degrees left), framed with 10px of white and held by a drawn steel paper clip.
+### Named Rules
+**The Doorway Rule.** The arch is the clinic's signature. Use it for one photo per view and for the mark. Do not put it on buttons, cards or icons.
 
 ## Components
 
 ### Buttons
-
-Printed and firm, not glossy.
-
-- **Shape:** gently squared (6px).
-- **Primary:** letterhead teal fill, paper text, 40px tall with 16px side padding (32px small, 44px large). Hover deepens to deep letterhead.
-- **Outline:** paper fill, strong rule border, ink text. Hover fills with muted.
-- **Ghost:** no fill; hover fills with muted. Used for Cancel (in destructive red) and the log out icon.
-- **Disabled / loading:** 60% opacity; loading shows a small spinner before the label.
-
-### Slips (signature component)
-
-Identical tear-off editions. Every slip is the same object; only the ink tells you its state.
-
-- **At rest:** white paper, 1.5px dashed letterhead-teal border at 55%, 4px corners, tabular numbers, semibold teal time.
-- **Hover:** border turns solid stamp violet and text turns violet. Time slips also rise 2px.
-- **Selected:** solid violet border, stamp wash fill, violet text. Service slips also fill their round radio dot with violet and a white tick.
-- **Disabled (closed day):** 45% opacity, border stays dashed, small "Closed" label.
-- **Used for:** next free times on the landing page, day, time and service pickers in booking, and each visit in the appointments list.
-
-### Appointment Entry
-
-A slip that records a visit. Date block on the left (teal wash, or solid teal for the next visit), service name and time in the middle, Reschedule and Cancel on the right. The next visit gets a solid teal border. A confirmed visit shows the violet stamp at 92px instead of a status badge. On phones the stamp sits over the top right corner of the slip.
-
-### Stamp (signature component)
-
-The clinic's rubber stamp: two outer rings, an inner ring, "CARESLOT FAMILY CLINIC · BOOKED BY THE PATIENT" around the edge, and the word CONFIRMED in the middle with an optional date line. Rough ink texture, multiply blend, resting at -11 degrees.
-
-- **Sizes:** 84px in the chat confirm slip, 92px on appointment entries, 118px in the landing worked example.
-- **Motion:** it presses in only once, at the moment a booking is confirmed (or when the worked example scrolls into view). Already-confirmed visits show it at rest.
+Calm, confident pills.
+- **Shape:** full pill.
+- **Sizes:** sm 36px tall, md 44px (default), lg 48px.
+- **Primary:** forest fill, near-white text, soft shadow. Hover darkens to deep forest. Press scales to 0.98.
+- **Outline:** white fill, strong sand border, deep forest text; hover moves the border toward forest and the fill to ivory.
+- **Ghost:** no fill, deep forest text, linen on hover. The cancel action is a ghost button in red with a soft red hover.
+- **On the forest footer:** primary becomes an ivory pill with deep forest text; outline becomes a thin translucent white border on transparent.
+- **Focus:** a 2px ivory gap and a 2px forest ring, on every focusable element.
+- **Loading:** a spinner inside the button, which is disabled at 55% opacity.
 
 ### Chips
+- **Time chip:** 44px pill, white with a strong sand border, deep forest text in tabular numbers. Hover lifts 2px and fills forest. Selected is a solid forest fill with near-white text.
+- **Service chip (landing):** 32px pill on linen; selected is solid deep forest.
+- **Suggestion chip (chat):** same as a time chip. Starter suggestions in an empty chat hover to forest mist instead of solid forest.
+- **Badge:** small pill in a soft tint: forest mist for confirmed (with a check), linen for pending, completed or "Booked in chat", soft red for cancelled.
 
-- **Service key (landing):** round, 28px tall, white with strong rule border and teal text. Active fills solid teal with paper text. Choosing one reloads the slips for that service.
-- **Chat suggestions and time chips:** round, white with a faint teal border and teal text, teal wash on hover.
+### Cards / Containers
+- **Corner Style:** 22px for list items, 28px for panels.
+- **Background:** white on ivory, or ivory inside a linen band.
+- **Border:** thin sand.
+- **Shadow Strategy:** flat or soft at rest, soft on hover, lift only when floating or just booked.
+- **Internal Padding:** 16px to 20px for cards, 24px to 32px for panels.
+- **Appointment card:** a 64px date tile (serif day number, small month) in linen, or in forest when the visit was just booked; then the title, status badges and a stone meta line; reschedule and cancel pills on the right, or full width under the card on phones.
 
 ### Inputs / Fields
-
-- **Style:** paper fill, strong rule border, 6px corners, 40px tall, pencil placeholder.
-- **Focus:** border turns ballpoint blue plus the ballpoint focus ring.
-- **Error:** destructive red border.
-- **Request line (landing):** not a box. A handwritten Kalam line in ballpoint blue on a 2px blue underline, 64px tall, with a teal Send button at the end. Label and hint sit on 32px lines above and below.
+- **Style:** 44px tall, white, strong sand border, 18px corners, 15px text, stone placeholder.
+- **Focus:** the border turns forest, plus the global forest ring.
+- **Error:** red border and a small red message under the field. Hints are small stone text.
+- **Request box (landing):** one long pill holding a clay sparkle icon, the input and a forest "Find a time" pill button. Focus lifts it to the lift shadow.
+- **Chat composer:** an auto-growing rounded field on ivory that turns white on focus, with an icon send button.
 
 ### Navigation
+- **Landing header:** logo on the left; stone pill links that darken to deep forest on hover; a small primary pill "Book a visit".
+- **App header:** sticky, ivory at 90% with blur and a sand bottom border. The active link is a forest mist pill. On phones a second row holds three equal pill links (Dashboard, Appointments, Book).
+- **Logo:** the arch mark beside "CareSlot" in Newsreader, with "Family Clinic" in small stone Geist under it. A light version (ivory mark, near-white text) sits on the forest footer.
 
-- **Landing masthead:** the letterhead itself. Logo on the left, plain teal text links with teal wash on hover, Log in and a primary "Book a visit" button on the right, then a 32px pencil strip with services and opening hours.
-- **App header:** sticky, paper at 95% with blur, double rule below. Pencil links that turn teal; the current page gets a teal wash. On phones the links move to a full-width row under the header.
+### Selection
+Selected things fill with forest: time chips, day tiles, the radio dot on a service option, and the landing service chip (deep forest). A selected service option card also gets a forest border, a forest ring and a light forest mist fill. Unselected items are always white or linen with a sand border.
+
+### Confirmed Seal
+A forest circle (44px by default) with a near-white check and a soft shadow. On a real, new booking it scales in once (420ms) and then draws its check (500ms, starting 220ms later). It appears only where a visit is really booked: in the chat confirm card after success, and in the landing's sample conversation, which is a labelled example of that same outcome. It is never decoration, a bullet or a general success icon.
 
 ### Chat
+- **Bubbles:** patient bubbles are forest with near-white text; clinic bubbles are white with a sand border beside a small arch mark. A booked message turns forest mist with a forest check.
+- **Typing:** three sage dots pulsing in a clinic bubble.
+- **Confirm card:** a 22px white card with the service name (clay calendar icon), when, length and price, then Confirm and Change pills. After booking it shows "Booked. See you then." and the seal.
+- **Panel:** full screen on phones; a 384px floating panel with 28px corners and the lift shadow from sm up. On the dashboard at lg it is docked in the page.
+- **Launcher:** a 48px (56px from sm) forest circle in the bottom right with the lift shadow.
 
-- **Clinic avatar:** the stamp-ring monogram in letterhead teal, never a robot icon.
-- **Patient bubble:** ballpoint blue fill, white text, rounded with a smaller bottom-right corner.
-- **Clinic bubble:** muted fill, ink text, rounded with a smaller bottom-left corner.
-- **Confirm slip:** white, 4px corners, pad rule border, laid-slip shadow. Confirm and Change buttons; once booked, "Booked" in success text and the stamp.
-- **Connection:** nothing is shown while connected. Only "Connecting…" or "Reconnecting…" in small pencil text with a pulsing dot.
-- **Typing:** three pencil dots that fade in turn.
-- **Launcher:** a round teal button in the bottom right (48px, 56px from 640px). On the landing page it stays hidden while the request line is on screen. On the phone booking page it is hidden so it never covers the booking button.
+### Imagery
+Real photographs only, from free-license stock and stored in the repo. Each photo sits in a frame: the arch for the hero and auth pages, or a 28px rounded rectangle with the lift shadow for section photos. A small white pill may sit on a photo to carry one fact (the opening hours). No dark gradient or colour wash over photos, and no text set straight on an image.
 
-### Clipped Photo
-
-A real photo printed on white with a 10px border, tilted slightly, held by a drawn paper clip, with an optional Kalam caption in ballpoint blue under it. Uses the clipped-print shadow.
-
-### Motion and Reduced Motion
-
-All motion uses one ease-out curve (cubic-bezier(.16, 1, .3, 1)) and stays short.
-
-- **Stamp press** (620ms): drops in from 1.45x scale and -24 degrees with a little blur, overshoots to 0.94x, settles at -11 degrees.
-- **Ink bloom** (700ms, starts after 180ms): a soft violet spot spreads and fades behind the stamp.
-- **Slip lift** (200ms): hover rise of 2px with border and colour change.
-- **Typing dots** (1.2s loop): opacity pulse.
-- **Launcher and chat panel** (200 to 300ms): fade and small slide or scale.
-
-- **Reduced motion:** when the user asks for less motion, every animation and transition is cut to almost nothing, the ink bloom is not drawn, and the stamp appears already at rest.
+### Motion
+- **The entrance moment (landing only):** the hero arch opens from the bottom (`arch-open`, 1100ms) while the headline, request box and free times settle up from a soft blur in turn (`settle`, 900ms, at 250ms, 400ms and 550ms). All use the ease `cubic-bezier(.16,1,.3,1)`.
+- **The seal:** `seal-in` and `check-draw`, once, when a booking happens or when the sample card scrolls into view.
+- **Everything else:** short state changes of 200ms to 300ms (colour, border, a 2px lift on chips, the launcher fading in). Dialogs and the chat panel scale up from 95% with a fade.
+- **Reduced motion:** every entrance and seal animation is wrapped in `motion-safe`, and a global rule cuts all animations and transitions to near zero. Content must look finished without any motion.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** put every screen on one ruled sheet over the desk colour, with the ruling at 32px.
-- **Do** keep text that sits on the ruling at line heights of 32px, 64px or 96px.
-- **Do** show free times, days, services and booked visits as identical dashed slips, and change only the ink and border to show state.
-- **Do** use the violet stamp only on a booking that is really confirmed, and press it in only at the moment of confirming.
-- **Do** write the patient's words in Kalam, ballpoint blue.
-- **Do** show Unsplash photos as clipped prints: white border, slight tilt, paper clip, handwritten caption, and credit the photographers in the footer.
-- **Do** use the stamp-ring monogram wherever the clinic speaks in chat.
-- **Do** show the chat connection only when it is not online.
-- **Do** keep the chat launcher away from the main action; hide it while the landing request line is on screen and on the phone booking page.
+- **Do** keep forest for actions, selected states and confirmed visits, and nowhere else.
+- **Do** use clay only for small icons, dots and single words.
+- **Do** use stone for secondary text and deep forest for headings.
+- **Do** make every button, chip and badge a full pill, and every card or panel 22px to 28px round.
+- **Do** put one italic key phrase in big serif headings.
+- **Do** frame every photo in the arch or a 28px rounded frame with the lift shadow.
+- **Do** keep to one entrance moment, on the landing page, wrapped in `motion-safe`.
+- **Do** start every multi-column grid with `grid-cols-1` on phones and split at sm or lg, and add `min-w-0` to flex children that hold text.
+- **Do** keep the chat launcher away from the primary action: hide it while the landing request box is in view, and hide it on phones on the booking form, where the sticky confirm bar sits.
+- **Do** show the confirmed seal only for a real booking or its clearly labelled example.
+- **Do** keep tap targets at least 44px tall for times, buttons and inputs.
 
 ### Don't:
-
-- **Don't** use a lucide Bot or robot icon as the chat avatar.
-- **Don't** use green status pills. A confirmed visit gets the stamp, not a "Confirmed" badge.
-- **Don't** put rounded SaaS cards on the pad. Things on the sheet are slips (4px, dashed) or flat sections split by rules.
-- **Don't** let the chat launcher or any floating button cover the primary action.
-- **Don't** run photos full-bleed or put a dark scrim and text over them.
-- **Don't** use violet for decoration, links or headings. The small cross in the monogram and the handwritten "closed" on the hours card are the only fixed marks in violet outside the stamp and slips.
-- **Don't** use Kalam for buttons, navigation, headings, form labels or body copy.
-- **Don't** use a teal gradient hero or a row of three feature cards.
+- **Don't** use notebook cues: ruled lines, margin rules, handwriting fonts, rubber stamps, torn paper edges or index-card looks.
+- **Don't** put eyebrow labels (small uppercase or letter-spaced text) above headings.
+- **Don't** use gradient text, glass panels as decoration, or coloured glows.
+- **Don't** add a second strong colour, or use clay for buttons, bands or headings.
+- **Don't** cover photos with a scrim or gradient, or set text straight on an image.
+- **Don't** use the arch on buttons, cards or icons, or more than once per view.
+- **Don't** let the chat launcher or any floating element sit over a primary button, the request box or the confirm bar.
+- **Don't** add entrance animations to app pages, or loop any animation except the typing dots and loading spinners.
+- **Don't** use the confirmed seal as a decorative check or general success mark.
+- **Don't** invent reviews, ratings, doctor names or counts to fill space.
+- **Don't** use shadows other than soft and lift.

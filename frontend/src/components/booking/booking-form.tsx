@@ -80,7 +80,7 @@ export function BookingForm({
     return (
       <div className="space-y-4" role="status" aria-label="Loading">
         <Skeleton className="h-6 w-40" />
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {Array.from({ length: 4 }, (_, i) => (
             <Skeleton key={i} className="h-16" />
           ))}

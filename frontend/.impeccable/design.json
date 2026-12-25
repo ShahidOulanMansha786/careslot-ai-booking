@@ -1,336 +1,317 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T00:00:00Z",
+  "generatedAt": "2026-12-25T00:00:00Z",
   "title": "Design System: CareSlot Family Clinic",
   "extensions": {
     "colorMeta": {
-      "desk": {
-        "role": "neutral",
-        "displayName": "Desk",
-        "tonalRamp": [
-          "#1c2327",
-          "#2f393f",
-          "#465259",
-          "#68747b",
-          "#8f9aa0",
-          "#b9c2c8",
-          "#d6dde2",
-          "#e8edf1"
-        ]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Pad Paper",
-        "tonalRamp": [
-          "#20262c",
-          "#3a434b",
-          "#5b6670",
-          "#808b95",
-          "#a8b2bb",
-          "#cdd5dc",
-          "#e9eef3",
-          "#fbfcfe"
-        ]
-      },
-      "slip-white": {
-        "role": "neutral",
-        "displayName": "Slip White",
-        "tonalRamp": [
-          "#262626",
-          "#404040",
-          "#5e5e5e",
-          "#808080",
-          "#a3a3a3",
-          "#c7c7c7",
-          "#e6e6e6",
-          "#ffffff"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Pad Rule",
-        "tonalRamp": [
-          "#1d2a36",
-          "#304252",
-          "#4a5f72",
-          "#687f94",
-          "#8ba2b6",
-          "#afc3d4",
-          "#d6e2ee",
-          "#ecf2f8"
-        ]
-      },
-      "rule-strong": {
-        "role": "neutral",
-        "displayName": "Strong Rule",
-        "tonalRamp": [
-          "#1b2733",
-          "#2e3f50",
-          "#475c70",
-          "#647c93",
-          "#8aa1b8",
-          "#b9cbdd",
-          "#d5e1ec",
-          "#ecf2f8"
-        ]
-      },
-      "letterhead": {
+      "forest": {
         "role": "primary",
-        "displayName": "Letterhead Teal",
+        "displayName": "Forest",
         "tonalRamp": [
-          "#062628",
-          "#0a3a3e",
-          "#0f5257",
-          "#2a6f74",
-          "#4f8e92",
-          "#80b2b5",
-          "#b6d4d5",
-          "#e2eeee"
+          "#0b1f19",
+          "#14342a",
+          "#1f4a3d",
+          "#3a6656",
+          "#6f8f7f",
+          "#a9c0b4",
+          "#e4ece7",
+          "#f3f7f4"
         ]
       },
-      "letterhead-deep": {
+      "forest-deep": {
         "role": "primary",
-        "displayName": "Deep Letterhead",
+        "displayName": "Deep Forest",
         "tonalRamp": [
-          "#04191b",
-          "#0a3a3e",
-          "#0f5257",
-          "#2a6f74",
-          "#4f8e92",
-          "#80b2b5",
-          "#b6d4d5",
-          "#e2eeee"
+          "#07140f",
+          "#0e241d",
+          "#14342a",
+          "#1f4a3d",
+          "#3a6656",
+          "#6f8f7f",
+          "#c4d4cb",
+          "#eef3f0"
         ]
       },
-      "letterhead-soft": {
+      "forest-soft": {
         "role": "primary",
-        "displayName": "Letterhead Wash",
+        "displayName": "Forest Mist",
         "tonalRamp": [
-          "#0a3a3e",
-          "#0f5257",
-          "#2a6f74",
-          "#4f8e92",
-          "#80b2b5",
-          "#b6d4d5",
-          "#cfe2e3",
-          "#e2eeee"
+          "#1f4a3d",
+          "#3a6656",
+          "#6f8f7f",
+          "#a9c0b4",
+          "#cddbd3",
+          "#e4ece7",
+          "#eef3f0",
+          "#f6f9f7"
         ]
       },
-      "ballpoint": {
+      "clay": {
         "role": "secondary",
-        "displayName": "Ballpoint Blue",
+        "displayName": "Clay",
         "tonalRamp": [
-          "#0d1c57",
-          "#142a86",
-          "#1f3fbf",
-          "#3d5bd3",
-          "#6680df",
-          "#95a8ea",
-          "#c4d0f4",
-          "#e9edfb"
+          "#3a2010",
+          "#5c331b",
+          "#7d4626",
+          "#9a5a34",
+          "#b97d58",
+          "#d6a988",
+          "#f5e9df",
+          "#fbf5f0"
         ]
       },
-      "stamp": {
-        "role": "tertiary",
-        "displayName": "Stamp Violet",
+      "clay-soft": {
+        "role": "secondary",
+        "displayName": "Clay Blush",
         "tonalRamp": [
-          "#271a4a",
-          "#3c2a72",
-          "#5b3fa8",
-          "#7559be",
-          "#937ccf",
-          "#b5a5e0",
-          "#d6ccef",
-          "#efeaf9"
+          "#9a5a34",
+          "#b97d58",
+          "#d6a988",
+          "#e8c9b2",
+          "#f0dccc",
+          "#f5e9df",
+          "#f9f1ea",
+          "#fcf8f4"
         ]
       },
-      "stamp-soft": {
-        "role": "tertiary",
-        "displayName": "Stamp Wash",
-        "tonalRamp": [
-          "#3c2a72",
-          "#5b3fa8",
-          "#7559be",
-          "#937ccf",
-          "#b5a5e0",
-          "#d6ccef",
-          "#e5ddf5",
-          "#efeaf9"
-        ]
-      },
-      "pencil": {
+      "ivory": {
         "role": "neutral",
-        "displayName": "Pencil",
+        "displayName": "Ivory",
         "tonalRamp": [
-          "#1d2427",
-          "#323e42",
-          "#475659",
-          "#5d6f75",
-          "#7d8d92",
-          "#a1aeb2",
-          "#c7d0d3",
-          "#e9eef0"
+          "#2c2a26",
+          "#57534b",
+          "#8a857b",
+          "#bdb6aa",
+          "#e6dfd4",
+          "#f2ede5",
+          "#faf7f2",
+          "#fdfcfa"
+        ]
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Linen",
+        "tonalRamp": [
+          "#2c2a26",
+          "#57534b",
+          "#8a857b",
+          "#bdb6aa",
+          "#d3c9ba",
+          "#e6dfd4",
+          "#f2ede5",
+          "#faf7f2"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "tonalRamp": [
+          "#2c2a26",
+          "#57534b",
+          "#8a857b",
+          "#bdb6aa",
+          "#d3c9ba",
+          "#e6dfd4",
+          "#f2ede5",
+          "#faf7f2"
+        ]
+      },
+      "sand-strong": {
+        "role": "neutral",
+        "displayName": "Strong Sand",
+        "tonalRamp": [
+          "#2c2a26",
+          "#57534b",
+          "#8a857b",
+          "#bdb6aa",
+          "#d3c9ba",
+          "#e6dfd4",
+          "#f2ede5",
+          "#faf7f2"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "White Card",
+        "tonalRamp": [
+          "#1c2420",
+          "#5f6862",
+          "#9aa19c",
+          "#d3c9ba",
+          "#e6dfd4",
+          "#f2ede5",
+          "#faf7f2",
+          "#ffffff"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
         "tonalRamp": [
-          "#0a1416",
-          "#142629",
-          "#24393d",
-          "#3a5156",
-          "#566d72",
-          "#7d9195",
-          "#aebdc0",
-          "#dde5e6"
+          "#0e1311",
+          "#1c2420",
+          "#333d38",
+          "#4a544f",
+          "#5f6862",
+          "#8a918c",
+          "#c2c7c3",
+          "#eef0ee"
         ]
       },
-      "muted": {
+      "stone": {
         "role": "neutral",
-        "displayName": "Muted",
+        "displayName": "Stone",
         "tonalRamp": [
-          "#1f262b",
-          "#384148",
-          "#57616a",
-          "#7b868f",
-          "#a1abb3",
-          "#c6ced5",
-          "#dfe6ec",
-          "#edf2f6"
+          "#1c2420",
+          "#333d38",
+          "#4a544f",
+          "#5f6862",
+          "#7d8580",
+          "#a3a9a5",
+          "#ccd0cd",
+          "#eef0ee"
+        ]
+      },
+      "sage": {
+        "role": "neutral",
+        "displayName": "Sage",
+        "tonalRamp": [
+          "#1f2c26",
+          "#344a40",
+          "#4f6b5e",
+          "#6f8f7f",
+          "#90aa9d",
+          "#b3c6bc",
+          "#d6e2db",
+          "#eef3f0"
+        ]
+      },
+      "on-forest": {
+        "role": "neutral",
+        "displayName": "Near White",
+        "tonalRamp": [
+          "#2c2a26",
+          "#57534b",
+          "#8a857b",
+          "#bdb6aa",
+          "#e6dfd4",
+          "#f2ede5",
+          "#fbf9f5",
+          "#ffffff"
         ]
       },
       "destructive": {
-        "role": "neutral",
-        "displayName": "Destructive",
+        "role": "error",
+        "displayName": "Destructive Red",
         "tonalRamp": [
-          "#4a0d11",
-          "#7a161d",
-          "#b4232c",
-          "#cc4a51",
-          "#dc777c",
-          "#e9a3a6",
-          "#f3cdce",
-          "#fbecec"
+          "#3d0c09",
+          "#6b1611",
+          "#911f18",
+          "#b3261e",
+          "#cf564f",
+          "#e59590",
+          "#fbeceb",
+          "#fdf6f5"
         ]
       },
       "destructive-soft": {
-        "role": "neutral",
-        "displayName": "Destructive Wash",
+        "role": "error",
+        "displayName": "Soft Red",
         "tonalRamp": [
-          "#7a161d",
-          "#b4232c",
-          "#cc4a51",
-          "#dc777c",
-          "#e9a3a6",
-          "#f3cdce",
-          "#f8e0e0",
-          "#fbecec"
-        ]
-      },
-      "success": {
-        "role": "neutral",
-        "displayName": "Success",
-        "tonalRamp": [
-          "#082d1e",
-          "#0f4a32",
-          "#17704b",
-          "#348a65",
-          "#5ea585",
-          "#8fc2a9",
-          "#c1dfd0",
-          "#e5f3ec"
+          "#b3261e",
+          "#cf564f",
+          "#e59590",
+          "#f0c3c0",
+          "#f6dbd9",
+          "#fbeceb",
+          "#fdf4f3",
+          "#fefafa"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The one opening letterhead line of the landing page."
+        "purpose": "Landing hero headline only. 2.85rem on phones, 3.75rem at sm, 5rem at lg. One italic key phrase."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Landing section titles and app page titles."
+        "purpose": "Landing section headings, footer line, auth page titles. 2.25rem on phones, 3rem at sm."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Small letterhead headings such as Upcoming and Clinic hours."
+        "purpose": "Dialog titles, booking step headings, card headings, service names, date tile day number."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Stone paragraph under a landing headline, about 36rem wide."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All reading, form and slip text; tabular numbers for times and fees."
-      },
-      "hand": {
-        "displayName": "Hand",
-        "purpose": "The patient's own words, photo captions and short pen notes, always ballpoint blue."
+        "purpose": "App text, chat messages, meta lines, form text."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Functional uppercase labels: fieldset legends, table heads, the wordmark sub-line."
+        "purpose": "Buttons, field labels, chips. Sentence case, no letter spacing."
       }
     },
     "shadows": [
       {
-        "name": "sheet-lift",
-        "value": "0 1px 0 rgb(15 82 87 / 0.04), 0 18px 40px -18px rgb(10 58 62 / 0.22)",
-        "purpose": "The pad resting on the desk; also the hours card."
+        "name": "shadow-soft",
+        "value": "0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)",
+        "purpose": "Primary buttons, request box at rest, small cards, the seal, card hover."
       },
       {
-        "name": "clipped-print",
-        "value": "0 22px 45px -22px rgb(10 58 62 / 0.45), 0 2px 6px rgb(10 58 62 / 0.08)",
-        "purpose": "Photos clipped to the sheet."
-      },
-      {
-        "name": "laid-slip",
-        "value": "0 12px 24px -18px rgb(10 58 62 / 0.55)",
-        "purpose": "The confirm slip in chat and the worked-example slip."
-      },
-      {
-        "name": "slip-hover",
-        "value": "0 10px 20px -12px rgb(91 63 168 / 0.55)",
-        "purpose": "A landing slip lifting on hover."
+        "name": "shadow-lift",
+        "value": "0 2px 4px rgb(28 36 32 / 0.04), 0 24px 48px -20px rgb(20 52 42 / 0.28)",
+        "purpose": "Framed photos, sample chat, dialogs, chat panel and launcher, a just-booked card, the focused request box."
       },
       {
         "name": "focus-ring",
-        "value": "0 0 0 2px #fbfcfe, 0 0 0 4px #1f3fbf",
-        "purpose": "Every focusable element, in ballpoint blue."
+        "value": "0 0 0 2px #faf7f2, 0 0 0 4px #1f4a3d",
+        "purpose": "Focus on every focusable element."
       }
     ],
     "motion": [
       {
-        "name": "ease-ink",
+        "name": "ease-out-soft",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "The one ease-out curve for all motion."
+        "purpose": "Easing for the entrance moment, the seal and the typing dots."
       },
       {
-        "name": "stamp-press",
-        "value": "620ms",
-        "purpose": "Stamp drops from 1.45x and -24deg, overshoots, settles at -11deg. Only at the moment of confirming."
+        "name": "arch-open",
+        "value": "1100ms",
+        "purpose": "The hero arch opens from the bottom. Landing only, once."
       },
       {
-        "name": "ink-bloom",
-        "value": "700ms, 180ms delay",
-        "purpose": "Soft violet spot spreading behind a pressing stamp."
+        "name": "settle",
+        "value": "900ms, staggered 250ms / 400ms / 550ms",
+        "purpose": "Hero headline, request box and free times rise from a soft blur."
       },
       {
-        "name": "slip-lift",
-        "value": "200ms",
-        "purpose": "Slip hover: 2px rise with border and ink change."
+        "name": "seal-in",
+        "value": "420ms",
+        "purpose": "The confirmed seal scales in once on a real booking."
       },
       {
-        "name": "panel",
-        "value": "200ms to 300ms",
-        "purpose": "Chat launcher and panel fade, slide or scale."
+        "name": "check-draw",
+        "value": "500ms, 220ms delay",
+        "purpose": "The seal draws its check after it appears."
       },
       {
-        "name": "ink-dot",
-        "value": "1.2s loop",
-        "purpose": "Typing indicator dots."
+        "name": "typing-dot",
+        "value": "1.2s infinite, staggered 0 / 150 / 300ms",
+        "purpose": "Three sage dots while the assistant writes. The only looping motion besides spinners."
+      },
+      {
+        "name": "state-change",
+        "value": "200ms ease-out",
+        "purpose": "Colour, border, shadow and the 2px chip lift."
       },
       {
         "name": "reduced-motion",
-        "value": "0.01ms",
-        "purpose": "With prefers-reduced-motion, all animations and transitions are cut, the ink bloom is not drawn, and the stamp shows at rest."
+        "value": "animation and transition 0.01ms",
+        "purpose": "Global rule under prefers-reduced-motion; all entrance and seal animations are motion-safe."
       }
     ],
     "breakpoints": [
@@ -345,10 +326,6 @@
       {
         "name": "lg",
         "value": "1024px"
-      },
-      {
-        "name": "xl",
-        "value": "1280px"
       }
     ]
   },
@@ -357,136 +334,167 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Printed teal action, such as Book a visit and Confirm.",
+      "description": "Forest pill for the main action on any view.",
       "html": "<button class=\"ds-btn-primary\">Book a visit</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:none;border-radius:6px;background:#0f5257;color:#fbfcfe;font:500 14px/1 Geist,system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-btn-primary:hover{background:#0a3a3e}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fbfcfe,0 0 0 4px #1f3fbf}"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: none; border-radius: 9999px; background: var(--forest, #1f4a3d); color: var(--primary-foreground, #fbf9f5); font: 500 14px/1 Geist, system-ui, sans-serif; box-shadow: var(--shadow-soft, 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)); cursor: pointer; transition: background-color 200ms ease-out, transform 200ms ease-out, box-shadow 200ms ease-out; } .ds-btn-primary:hover { background: var(--forest-deep, #14342a); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ivory, #faf7f2), 0 0 0 4px var(--forest, #1f4a3d); }"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Second choice beside a primary, such as Reschedule or I have an account.",
+      "description": "White pill with a strong sand border for the second action.",
       "html": "<button class=\"ds-btn-outline\">Reschedule</button>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid #b9cbdd;border-radius:6px;background:#fbfcfe;color:#142629;font:500 14px/1 Geist,system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-btn-outline:hover{background:#edf2f6}.ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 2px #fbfcfe,0 0 0 4px #1f3fbf}"
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border: 1px solid var(--sand-strong, #d3c9ba); border-radius: 9999px; background: #ffffff; color: var(--forest-deep, #14342a); font: 500 14px/1 Geist, system-ui, sans-serif; cursor: pointer; transition: border-color 200ms ease-out, background-color 200ms ease-out, transform 200ms ease-out; } .ds-btn-outline:hover { border-color: rgb(31 74 61 / 0.4); background: var(--ivory, #faf7f2); } .ds-btn-outline:active { transform: scale(0.98); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ivory, #faf7f2), 0 0 0 4px var(--forest, #1f4a3d); }"
+    },
+    {
+      "name": "Time Chips",
+      "kind": "chip",
+      "refersTo": "time-chip",
+      "description": "Real free times as pills. Selected fills forest.",
+      "html": "<div class=\"ds-times\"><button class=\"ds-time\">9:00 AM</button><button class=\"ds-time\" aria-pressed=\"true\">9:15 AM</button><button class=\"ds-time\">9:30 AM</button></div>",
+      "css": ".ds-times { display: flex; flex-wrap: wrap; gap: 8px; } .ds-time { height: 44px; padding: 0 20px; border: 1px solid var(--sand-strong, #d3c9ba); border-radius: 9999px; background: #ffffff; color: var(--forest-deep, #14342a); font: 500 14px/1 Geist, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; transition: transform 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out; } .ds-time:hover { transform: translateY(-2px); border-color: var(--forest, #1f4a3d); } .ds-time[aria-pressed=\"true\"] { border-color: var(--forest, #1f4a3d); background: var(--forest, #1f4a3d); color: var(--primary-foreground, #fbf9f5); } .ds-time:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ivory, #faf7f2), 0 0 0 4px var(--forest, #1f4a3d); }"
+    },
+    {
+      "name": "Service Chips",
+      "kind": "chip",
+      "refersTo": "service-chip",
+      "description": "Small linen pills to pick a service; selected is deep forest.",
+      "html": "<div class=\"ds-services\"><button class=\"ds-service\" aria-checked=\"true\">Consultation</button><button class=\"ds-service\">Eye Exam</button><button class=\"ds-service\">Vaccination</button></div>",
+      "css": ".ds-services { display: flex; flex-wrap: wrap; gap: 6px; } .ds-service { height: 32px; padding: 0 14px; border: none; border-radius: 9999px; background: var(--linen, #f2ede5); color: var(--forest-deep, #14342a); font: 500 12px/1 Geist, system-ui, sans-serif; cursor: pointer; transition: background-color 200ms; } .ds-service:hover { background: var(--sand, #e6dfd4); } .ds-service[aria-checked=\"true\"] { background: var(--forest-deep, #14342a); color: var(--primary-foreground, #fbf9f5); } .ds-service:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ivory, #faf7f2), 0 0 0 4px var(--forest, #1f4a3d); }"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Standard form field on paper with a ballpoint focus.",
-      "html": "<input class=\"ds-input\" placeholder=\"you@example.com\" />",
-      "css": ".ds-input{height:40px;width:260px;padding:0 12px;border:1px solid #b9cbdd;border-radius:6px;background:#fbfcfe;color:#142629;font:400 14px Geist,system-ui,sans-serif;caret-color:#1f3fbf;transition:border-color .15s}.ds-input::placeholder{color:#5d6f75}.ds-input:focus-visible{border-color:#1f3fbf;outline:none;box-shadow:0 0 0 2px #fbfcfe,0 0 0 4px #1f3fbf}"
+      "description": "White field with 18px corners; the border turns forest on focus.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" placeholder=\"you@example.com\" /></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font: 500 14px/1.25 Geist, system-ui, sans-serif; color: var(--ink, #1c2420); } .ds-input { height: 44px; width: 100%; padding: 0 14px; border: 1px solid var(--sand-strong, #d3c9ba); border-radius: 18px; background: #ffffff; color: var(--ink, #1c2420); font: 400 15px Geist, system-ui, sans-serif; transition: border-color 150ms; } .ds-input::placeholder { color: var(--stone, #5f6862); opacity: 0.85; } .ds-input:hover { border-color: rgb(95 104 98 / 0.5); } .ds-input:focus-visible { outline: none; border-color: var(--forest, #1f4a3d); box-shadow: 0 0 0 2px var(--ivory, #faf7f2), 0 0 0 4px var(--forest, #1f4a3d); }"
     },
     {
-      "name": "Request Line",
+      "name": "Request Box",
       "kind": "input",
-      "description": "The landing request: the patient writes in ballpoint on a ruled line, with a teal Send.",
-      "html": "<form class=\"ds-req\"><input class=\"ds-req-in\" placeholder=\"checkup tomorrow morning\" /><button class=\"ds-req-send\" type=\"button\">Send</button></form>",
-      "css": ".ds-req{display:flex;align-items:flex-end;gap:12px;height:64px;width:440px;border-bottom:2px solid rgb(31 63 191/.7);transition:border-color .15s}.ds-req:focus-within{border-color:#1f3fbf}.ds-req-in{flex:1;min-width:0;border:none;background:transparent;outline:none;padding:8px 0 6px;font:400 27px Kalam,cursive;color:#1f3fbf}.ds-req-in::placeholder{color:rgb(31 63 191/.85)}.ds-req-send{margin-bottom:6px;padding:10px 16px;border:none;border-radius:6px;background:#0f5257;color:#fbfcfe;font:600 14px Geist,system-ui,sans-serif;cursor:pointer}.ds-req-send:hover{background:#0a3a3e}.ds-req-send:focus-visible{outline:none;box-shadow:0 0 0 2px #fbfcfe,0 0 0 4px #1f3fbf}"
+      "refersTo": "input",
+      "description": "Landing pill where the patient writes a request in their own words.",
+      "html": "<form class=\"ds-request\"><svg class=\"ds-request-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/></svg><input placeholder=\"A checkup tomorrow morning\" /><button type=\"button\">Find a time</button></form>",
+      "css": ".ds-request { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 20px; border: 1px solid var(--sand-strong, #d3c9ba); border-radius: 9999px; background: #ffffff; box-shadow: var(--shadow-soft, 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)); transition: border-color 200ms, box-shadow 200ms; max-width: 460px; } .ds-request:focus-within { border-color: rgb(31 74 61 / 0.5); box-shadow: var(--shadow-lift, 0 2px 4px rgb(28 36 32 / 0.04), 0 24px 48px -20px rgb(20 52 42 / 0.28)); } .ds-request-icon { color: var(--clay, #9a5a34); flex-shrink: 0; } .ds-request input { flex: 1; min-width: 0; height: 44px; border: none; background: transparent; font: 400 16px Geist, system-ui, sans-serif; color: var(--ink, #1c2420); outline: none; } .ds-request button { height: 44px; padding: 0 20px; border: none; border-radius: 9999px; background: var(--forest, #1f4a3d); color: var(--primary-foreground, #fbf9f5); font: 500 14px Geist, system-ui, sans-serif; cursor: pointer; transition: background-color 200ms; } .ds-request button:hover { background: var(--forest-deep, #14342a); }"
     },
     {
-      "name": "Tear-off Slips",
-      "kind": "custom",
-      "refersTo": "slip",
-      "description": "Identical dashed slips for free times; only the ink changes when hovered or chosen.",
-      "html": "<div class=\"ds-slips\"><button class=\"ds-slip\">10:00</button><button class=\"ds-slip\">10:15</button><button class=\"ds-slip is-on\" aria-pressed=\"true\">10:30</button><button class=\"ds-slip\">10:45</button></div>",
-      "css": ".ds-slips{display:grid;grid-template-columns:repeat(4,88px);gap:8px}.ds-slip{height:64px;border:1.5px dashed color-mix(in oklab,#0f5257 55%,transparent);border-radius:4px;background:#fff;color:#0f5257;font:600 18px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .2s,background-color .2s}.ds-slip:hover{transform:translateY(-2px);border-style:solid;border-color:#5b3fa8;color:#5b3fa8;box-shadow:0 10px 20px -12px rgb(91 63 168/.55)}.ds-slip.is-on{border-style:solid;border-color:#5b3fa8;background:#efeaf9;color:#5b3fa8}.ds-slip:focus-visible{border-style:solid;border-color:#5b3fa8;outline:none;box-shadow:0 0 0 2px #fbfcfe,0 0 0 4px #1f3fbf}"
-    },
-    {
-      "name": "Service Key Chips",
-      "kind": "chip",
-      "refersTo": "service-key-chip",
-      "description": "Round chips that pick which service the landing slips show.",
-      "html": "<div class=\"ds-keys\"><button class=\"ds-key is-on\">General Checkup</button><button class=\"ds-key\">Dental Cleaning</button><button class=\"ds-key\">Eye Exam</button></div>",
-      "css": ".ds-keys{display:flex;gap:6px}.ds-key{height:28px;padding:0 12px;border:1px solid #b9cbdd;border-radius:9999px;background:#fff;color:#0f5257;font:500 12px Geist,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background-color .15s}.ds-key:hover{border-color:#0f5257}.ds-key.is-on{border-color:#0f5257;background:#0f5257;color:#fbfcfe}.ds-key:focus-visible{outline:none;box-shadow:0 0 0 2px #fbfcfe,0 0 0 4px #1f3fbf}"
-    },
-    {
-      "name": "Confirmed Stamp",
-      "kind": "custom",
-      "description": "The violet rubber stamp, only on a booking that is really confirmed; presses in once.",
-      "html": "<span class=\"ds-stamp\" role=\"img\" aria-label=\"CONFIRMED, SAT 10:30\"><svg viewBox=\"0 0 200 200\" width=\"118\" height=\"118\"><defs><path id=\"ds-ring\" d=\"M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0\"/></defs><g fill=\"none\" stroke=\"currentColor\"><circle cx=\"100\" cy=\"100\" r=\"94\" stroke-width=\"5\"/><circle cx=\"100\" cy=\"100\" r=\"84\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"100\" r=\"54\" stroke-width=\"1.5\"/><text fill=\"currentColor\" stroke=\"none\" font-size=\"13\" font-weight=\"700\"><textPath href=\"#ds-ring\" textLength=\"432\" lengthAdjust=\"spacing\">CARESLOT FAMILY CLINIC · BOOKED BY THE PATIENT ·</textPath></text><text x=\"100\" y=\"102\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-size=\"15\" font-weight=\"800\" letter-spacing=\"0.8\">CONFIRMED</text><text x=\"100\" y=\"124\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"1\">SAT 10:30</text></g></svg></span>",
-      "css": ".ds-stamp{display:inline-grid;place-items:center;color:#5b3fa8;mix-blend-mode:multiply}.ds-stamp svg{transform:rotate(-11deg);animation:ds-press 620ms cubic-bezier(.16,1,.3,1) both}@keyframes ds-press{0%{opacity:0;transform:scale(1.45) rotate(-24deg);filter:blur(3px)}55%{opacity:1;transform:scale(.94) rotate(-11deg);filter:blur(0)}72%{transform:scale(1.03) rotate(-11deg)}100%{opacity:1;transform:scale(1) rotate(-11deg)}}@media (prefers-reduced-motion:reduce){.ds-stamp svg{animation:none}}"
-    },
-    {
-      "name": "Chat Bubbles",
-      "kind": "custom",
-      "refersTo": "chat-bubble-patient",
-      "description": "The clinic speaks beside the monogram in muted bubbles; the patient writes in ballpoint blue.",
-      "html": "<ul class=\"ds-chat\"><li class=\"ds-row\"><svg class=\"ds-mono\" viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"18.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\"/><path d=\"M25.5 14.2a8 8 0 1 0 0 11.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M18 20h7.5M21.75 16.25v7.5\" stroke=\"#5b3fa8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg><span class=\"ds-b ds-clinic\">Tell me what you need and I will find a free time.</span></li><li class=\"ds-row ds-me\"><span class=\"ds-b ds-patient\">eye exam on saturday morning</span></li></ul>",
-      "css": ".ds-chat{list-style:none;margin:0;padding:0;display:grid;gap:12px;width:340px;font:400 14px/1.6 Geist,system-ui,sans-serif}.ds-row{display:flex;gap:8px;align-items:flex-start}.ds-me{justify-content:flex-end}.ds-mono{width:28px;height:28px;flex-shrink:0;color:#0f5257}.ds-b{max-width:85%;padding:8px 14px;border-radius:16px}.ds-clinic{background:#edf2f6;color:#142629;border-bottom-left-radius:6px}.ds-patient{background:#1f3fbf;color:#fff;border-bottom-right-radius:6px}"
-    },
-    {
-      "name": "Clipped Photo",
-      "kind": "card",
-      "description": "A real photo as a white-bordered print, slightly tilted, held by a paper clip, with a handwritten caption.",
-      "html": "<figure class=\"ds-print\"><svg class=\"ds-clip\" viewBox=\"0 0 28 80\"><path d=\"M9 22V62a7 7 0 0 0 14 0V14a10 10 0 0 0-20 0v50a13 13 0 0 0 26 0V26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg><div class=\"ds-photo\"></div><figcaption>the waiting room, mostly empty</figcaption></figure>",
-      "css": ".ds-print{position:relative;width:240px;margin:32px 0 0;padding:10px 10px 12px;background:#fff;transform:rotate(1.2deg);box-shadow:0 22px 45px -22px rgb(10 58 62/.45),0 2px 6px rgb(10 58 62/.08)}.ds-clip{position:absolute;top:-28px;left:40px;width:28px;height:80px;color:#8b98a3;z-index:1}.ds-photo{height:180px;background:linear-gradient(160deg,#cfe0e2,#7fa7ab)}.ds-print figcaption{margin-top:8px;padding:0 4px;font:400 18px/1.375 Kalam,cursive;color:#1f3fbf}"
-    },
-    {
-      "name": "Letterhead Masthead",
+      "name": "App Navigation",
       "kind": "nav",
-      "description": "The printed letterhead doubles as navigation, with a double rule and a 32px hours strip.",
-      "html": "<header class=\"ds-mast\"><div class=\"ds-mast-top\"><span class=\"ds-word\">CareSlot<small>FAMILY CLINIC</small></span><nav><a href=\"#\">How it works</a><a href=\"#\">Fees &amp; hours</a><a class=\"ds-cta\" href=\"#\">Book a visit</a></nav></div><p class=\"ds-strip\">Mon–Fri 9 am–5 pm · Sat 10 am–2 pm · Sunday closed</p></header>",
-      "css": ".ds-mast{background:#fbfcfe;border-bottom:3px double #0f5257;width:640px}.ds-mast-top{display:flex;align-items:center;justify-content:space-between;height:61px;padding:0 20px}.ds-word{font:400 21.6px/1 Gloock,Georgia,serif;color:#0f5257}.ds-word small{display:block;margin-top:4px;font:600 10px Geist,sans-serif;letter-spacing:.18em;color:#5d6f75}.ds-mast nav{display:flex;gap:4px;align-items:center}.ds-mast nav a{padding:8px 12px;border-radius:6px;color:#0f5257;font:500 14px Geist,sans-serif;text-decoration:none}.ds-mast nav a:hover{background:#e2eeee}.ds-mast nav a:focus-visible{outline:none;box-shadow:0 0 0 2px #fbfcfe,0 0 0 4px #1f3fbf}.ds-mast nav a.ds-cta{height:32px;padding:0 12px;display:inline-flex;align-items:center;background:#0f5257;color:#fbfcfe}.ds-mast nav a.ds-cta:hover{background:#0a3a3e}.ds-strip{margin:0;height:32px;display:flex;align-items:center;padding:0 20px;border-top:1px solid #d6e2ee;font:400 12px Geist,sans-serif;letter-spacing:.025em;color:#5d6f75}"
+      "refersTo": "nav-link-active",
+      "description": "Stone pill links; the active page is a forest mist pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Dashboard</a><a href=\"#\">Appointments</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; } .ds-nav a { padding: 8px 16px; border-radius: 9999px; color: var(--stone, #5f6862); font: 500 14px/1.25 Geist, system-ui, sans-serif; text-decoration: none; transition: color 150ms, background-color 150ms; } .ds-nav a:hover { color: var(--forest-deep, #14342a); } .ds-nav a[aria-current=\"page\"] { background: var(--forest-soft, #e4ece7); color: var(--forest-deep, #14342a); } .ds-nav a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ivory, #faf7f2), 0 0 0 4px var(--forest, #1f4a3d); }"
+    },
+    {
+      "name": "Appointment Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White 22px card with a linen date tile, title, status badge and meta line.",
+      "html": "<article class=\"ds-appt\"><div class=\"ds-appt-date\"><span>28</span><small>DEC</small></div><div><h3>Eye Exam <span class=\"ds-badge\">Confirmed</span></h3><p>Mon 28 Dec · 10:30 AM – 11:00 AM</p></div></article>",
+      "css": ".ds-appt { display: flex; align-items: center; gap: 16px; padding: 20px; border: 1px solid var(--sand, #e6dfd4); border-radius: 22px; background: #ffffff; transition: box-shadow 200ms; max-width: 480px; } .ds-appt:hover { box-shadow: var(--shadow-soft, 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)); } .ds-appt-date { display: grid; place-content: center; width: 64px; height: 64px; flex-shrink: 0; border-radius: 22px; background: var(--linen, #f2ede5); color: var(--forest-deep, #14342a); text-align: center; line-height: 1; } .ds-appt-date span { font: 450 24px Newsreader, Georgia, serif; } .ds-appt-date small { margin-top: 4px; font: 500 11px Geist, system-ui, sans-serif; } .ds-appt h3 { margin: 0; display: flex; align-items: center; gap: 8px; font: 500 16px Geist, system-ui, sans-serif; color: var(--forest-deep, #14342a); } .ds-appt p { margin: 6px 0 0; font: 400 14px Geist, system-ui, sans-serif; color: var(--stone, #5f6862); } .ds-badge { padding: 2px 8px; border-radius: 9999px; background: var(--forest-soft, #e4ece7); color: var(--forest, #1f4a3d); font: 500 12px Geist, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Confirmed Seal",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Forest seal with a drawn check. Only for a real booking.",
+      "html": "<div class=\"ds-confirm\"><div><strong>Eye Exam</strong><p>Saturday at 10:30 AM · Rs 2,000</p><em>Booked. See you then.</em></div><span class=\"ds-seal\" role=\"img\" aria-label=\"Confirmed\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"24\"/></svg></span></div>",
+      "css": ".ds-confirm { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 320px; padding: 16px; border: 1px solid var(--sand, #e6dfd4); border-radius: 22px; background: #ffffff; box-shadow: var(--shadow-soft, 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)); font-family: Geist, system-ui, sans-serif; } .ds-confirm strong { font-weight: 500; color: var(--forest-deep, #14342a); } .ds-confirm p { margin: 2px 0 0; font-size: 14px; color: var(--stone, #5f6862); } .ds-confirm em { display: block; margin-top: 8px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--forest, #1f4a3d); } .ds-seal { display: inline-grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; background: var(--forest, #1f4a3d); color: var(--primary-foreground, #fbf9f5); box-shadow: var(--shadow-soft, 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)); animation: ds-seal-in 420ms cubic-bezier(.16,1,.3,1) both; } .ds-seal path { animation: ds-check 500ms cubic-bezier(.16,1,.3,1) 220ms both; } @keyframes ds-seal-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } } @keyframes ds-check { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } } @media (prefers-reduced-motion: reduce) { .ds-seal, .ds-seal path { animation: none; } }"
+    },
+    {
+      "name": "Arch Photo Frame",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "The doorway frame for one hero photo per view, with an optional fact pill.",
+      "html": "<figure class=\"ds-arch\"><div class=\"ds-arch-img\"></div><figcaption>Mon–Fri 9–5 · Sat 10–2</figcaption></figure>",
+      "css": ".ds-arch { position: relative; width: 240px; aspect-ratio: 4 / 5; margin: 0; } .ds-arch-img { height: 100%; border-radius: 999px 999px 22px 22px; overflow: hidden; background: linear-gradient(160deg, var(--linen, #f2ede5), var(--sand-strong, #d3c9ba)); box-shadow: var(--shadow-lift, 0 2px 4px rgb(28 36 32 / 0.04), 0 24px 48px -20px rgb(20 52 42 / 0.28)); animation: ds-arch-open 1100ms cubic-bezier(.16,1,.3,1) both; } .ds-arch figcaption { position: absolute; left: 14px; bottom: 14px; padding: 6px 14px; border-radius: 9999px; background: rgb(255 255 255 / 0.95); color: var(--forest-deep, #14342a); font: 400 13px Geist, system-ui, sans-serif; box-shadow: var(--shadow-soft, 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12)); } @keyframes ds-arch-open { from { clip-path: inset(100% 0 0 0 round 999px 999px 22px 22px); } to { clip-path: inset(0 0 0 0 round 999px 999px 22px 22px); } } @media (prefers-reduced-motion: reduce) { .ds-arch-img { animation: none; } }"
     }
   ],
   "narrative": {
-    "northStar": "The Clinic Letterhead",
-    "overview": "Every screen is a sheet torn from the clinic's own pad. The sheet is cool white paper with pale blue lines at one fixed pitch. It sits on a grey-blue desk. The clinic's name is printed across the top in a sharp serif, in deep clinic teal, with a printed double rule under it. The patient's own words are in a ballpoint-blue handwriting. Free times are dashed tear-off slips. A booking only becomes real when the violet rubber stamp lands on it.\n\nThe system is calm and paper-like. Depth comes from the sheet lifting off the desk and from photos clipped onto it, not from stacked cards. Colour is quiet: teal does the printing, blue is the patient's pen, and violet is kept for the one moment that matters, the confirmation. The world turned away from the usual clinic look: no teal gradient hero, no doctor stock photo set full width, no row of three feature cards.\n\nThe same pad runs through both modes. On the landing page (Persuade) the sheet is generous: big letterhead display lines, one clipped photo per section, a working request line and real slips in the first view. In the app (Operate) the sheet is the same paper and ruling, but denser: smaller letterhead headings, slips as pickers and appointment entries, and the stamp on every confirmed visit.",
+    "northStar": "The Boutique Front Desk",
+    "overview": "CareSlot should feel like walking into a small private clinic with a good reception desk: warm light, soft materials, one calm person who knows the diary. It is not a hospital system and not a notebook. The page is warm ivory with linen bands. Deep forest green is the one strong colour and carries every action, every selected choice and every confirmed visit. A little clay marks small details, never a whole surface.\n\nType does most of the work. Newsreader, a soft optical serif, sets headings, and each big heading puts its key phrase in italic (\"one message.\", \"the front desk\"). Geist sets everything you read or tap. Shapes are soft: pill buttons and chips, large rounded cards, and one signature shape, the arch, which is a doorway. The arch frames the hero photo and forms the logo mark and the favicon.\n\nThe system has two stances in one world. The landing page **Persuades**: big serif headlines, real photos in frames, wide spacing, one entrance moment. The app pages (login, signup, dashboard, appointments, booking, chat) **Operate**: same colours and shapes, but smaller type, denser lists, no entrance animation, and forest saved for what the patient can tap or has chosen.",
     "keyCharacteristics": [
-      "One ruled sheet on a desk, with lines every 32px from masthead to footer.",
-      "Gloock letterhead for display and headings, Geist for everything you read and tap, Kalam for the patient's words and photo captions.",
-      "Dashed tear-off slips for free times, days, services and booked visits. Only the ink changes with state.",
-      "Violet stamp ink only for real confirmations and the selected state.",
-      "Photos are clipped prints with a paper clip and a handwritten caption."
+      "Warm ivory page, linen bands, white cards with thin sand borders.",
+      "Forest green is the only strong colour; clay is a small accent only.",
+      "Newsreader display with italic emphasis on the key phrase; Geist for body and controls.",
+      "Pill buttons and chips; 2xl to 3xl rounded surfaces.",
+      "The arch (a doorway) as the signature shape.",
+      "Real photos, always framed, never under a scrim.",
+      "One entrance moment on the landing page, and none when reduced motion is on."
     ],
     "rules": [
       {
-        "name": "The Stamp Ink Rule",
-        "body": "Violet means confirmed or chosen. It appears on the stamp, on a selected or hovered slip, and nowhere as decoration. If nothing on the screen is confirmed or chosen, the screen has almost no violet.",
+        "name": "The One Voice Rule",
+        "body": "Forest is the only strong colour on any screen. If something needs to stand out and it is not an action, a choice or a confirmation, it does not get forest.",
         "section": "colors"
       },
       {
-        "name": "The Two Pens Rule",
-        "body": "Teal is the clinic printing; blue is the patient writing. Text the patient typed or would write is ballpoint blue. Text the clinic says is teal or ink.",
+        "name": "The Clay Pinch Rule",
+        "body": "Clay is for small things: an icon, a dot, a single word. Never a button fill, a band, a heading or a large area.",
         "section": "colors"
       },
       {
-        "name": "The 32px Ruling Rule",
-        "body": "The pad is ruled every 32px, one pitch for the whole sheet. Text that sits on the ruling uses line heights that are whole multiples of 32px (32, 64, 96), or 48px where a headline wraps at half pitch. The masthead is 61px plus its 3px double rule, then a 32px info strip, so the first line of the page lands on a rule. New blocks placed straight on the ruling should keep this.",
+        "name": "The Stone Rule",
+        "body": "Secondary text is stone, not a lighter grey and not a tint of forest. Stone on ivory is the lightest text allowed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Turn Rule",
+        "body": "A big serif heading may put one key phrase in italic, usually the end of the sentence. One italic phrase per heading, never a whole heading, never body text.",
         "section": "typography"
       },
       {
-        "name": "The Pen Belongs to the Patient Rule",
-        "body": "Kalam is for the patient's own words and for short notes written on the pad: photo captions, the demo note, a pen line beside a headline. Never use it for buttons, navigation, headings, form labels or body copy.",
+        "name": "The Serif Speaks Rule",
+        "body": "Newsreader is for headings, names and the clinic's voice. Controls, labels, chip text and running text stay in Geist. Times and prices use tabular numbers.",
         "section": "typography"
       },
       {
-        "name": "The Paper on Paper Rule",
-        "body": "Only real pieces of paper get a shadow: the sheet, a clipped print, a laid slip. Panels, lists and form groups on the sheet stay flat and use rules or dashed borders instead.",
+        "name": "The Plain Label Rule",
+        "body": "Labels sit in sentence case at weight 500. No small uppercase labels above headings and no wide letter spacing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Shadows Rule",
+        "body": "Use soft or lift, nothing else. No hard offset shadows, no coloured glows, no stacked custom shadows.",
         "section": "elevation"
+      },
+      {
+        "name": "The Earned Lift Rule",
+        "body": "Lift is for things that float above the page (photos, dialogs, the chat) or that just changed for the patient (a new booking). Ordinary list items stay soft or flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Doorway Rule",
+        "body": "The arch is the clinic's signature. Use it for one photo per view and for the mark. Do not put it on buttons, cards or icons.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** put every screen on one ruled sheet over the desk colour, with the ruling at 32px.",
-      "**Do** keep text that sits on the ruling at line heights of 32px, 64px or 96px.",
-      "**Do** show free times, days, services and booked visits as identical dashed slips, and change only the ink and border to show state.",
-      "**Do** use the violet stamp only on a booking that is really confirmed, and press it in only at the moment of confirming.",
-      "**Do** write the patient's words in Kalam, ballpoint blue.",
-      "**Do** show Unsplash photos as clipped prints: white border, slight tilt, paper clip, handwritten caption, and credit the photographers in the footer.",
-      "**Do** use the stamp-ring monogram wherever the clinic speaks in chat.",
-      "**Do** show the chat connection only when it is not online.",
-      "**Do** keep the chat launcher away from the main action; hide it while the landing request line is on screen and on the phone booking page."
+      "Do keep forest for actions, selected states and confirmed visits, and nowhere else.",
+      "Do use clay only for small icons, dots and single words.",
+      "Do use stone for secondary text and deep forest for headings.",
+      "Do make every button, chip and badge a full pill, and every card or panel 22px to 28px round.",
+      "Do put one italic key phrase in big serif headings.",
+      "Do frame every photo in the arch or a 28px rounded frame with the lift shadow.",
+      "Do keep to one entrance moment, on the landing page, wrapped in `motion-safe`.",
+      "Do start every multi-column grid with `grid-cols-1` on phones and split at sm or lg, and add `min-w-0` to flex children that hold text.",
+      "Do keep the chat launcher away from the primary action: hide it while the landing request box is in view, and hide it on phones on the booking form, where the sticky confirm bar sits.",
+      "Do show the confirmed seal only for a real booking or its clearly labelled example.",
+      "Do keep tap targets at least 44px tall for times, buttons and inputs."
     ],
     "donts": [
-      "**Don't** use a lucide Bot or robot icon as the chat avatar.",
-      "**Don't** use green status pills. A confirmed visit gets the stamp, not a \"Confirmed\" badge.",
-      "**Don't** put rounded SaaS cards on the pad. Things on the sheet are slips (4px, dashed) or flat sections split by rules.",
-      "**Don't** let the chat launcher or any floating button cover the primary action.",
-      "**Don't** run photos full-bleed or put a dark scrim and text over them.",
-      "**Don't** use violet for decoration, links or headings. The small cross in the monogram and the handwritten \"closed\" on the hours card are the only fixed marks in violet outside the stamp and slips.",
-      "**Don't** use Kalam for buttons, navigation, headings, form labels or body copy.",
-      "**Don't** use a teal gradient hero or a row of three feature cards."
+      "Don't use notebook cues: ruled lines, margin rules, handwriting fonts, rubber stamps, torn paper edges or index-card looks.",
+      "Don't put eyebrow labels (small uppercase or letter-spaced text) above headings.",
+      "Don't use gradient text, glass panels as decoration, or coloured glows.",
+      "Don't add a second strong colour, or use clay for buttons, bands or headings.",
+      "Don't cover photos with a scrim or gradient, or set text straight on an image.",
+      "Don't use the arch on buttons, cards or icons, or more than once per view.",
+      "Don't let the chat launcher or any floating element sit over a primary button, the request box or the confirm bar.",
+      "Don't add entrance animations to app pages, or loop any animation except the typing dots and loading spinners.",
+      "Don't use the confirmed seal as a decorative check or general success mark.",
+      "Don't invent reviews, ratings, doctor names or counts to fill space.",
+      "Don't use shadows other than soft and lift."
     ]
   }
 }
