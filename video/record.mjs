@@ -232,7 +232,9 @@ if (process.env.ONLY !== 'mobile') {
 {
   const { page, mark, finish } = await session('mobile', {
     ...devices['iPhone 13'],
-    // Playwright pads rather than scales, so the video must match the viewport
+    // The full screen, not the iPhone viewport minus browser bars. Playwright pads rather
+    // than scales, so the video size must match the viewport exactly.
+    viewport: { width: 390, height: 844 },
     videoSize: { width: 390, height: 844 },
   });
   await page.goto(BASE);
