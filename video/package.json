@@ -1,0 +1,20 @@
+{
+  "name": "careslot-video",
+  "private": true,
+  "type": "module",
+  "description": "Demo video: Playwright records the live app, Remotion edits it",
+  "scripts": {
+    "sfx": "node sfx/make-sfx.mjs",
+    "record": "node record.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Demo out/careslot-demo.mp4"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  }
+}

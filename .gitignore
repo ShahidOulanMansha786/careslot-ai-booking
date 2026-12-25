@@ -24,6 +24,8 @@ playwright-report/
 test-results/
 video/out/
 video/recordings/
+video/public/rec/
+video/public/sfx/
 
 # Logs
 *.log
