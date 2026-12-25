@@ -47,7 +47,7 @@ export function SlotPicker(props: SlotPickerProps) {
         aria-label="Loading free times"
       >
         {Array.from({ length: 8 }, (_, i) => (
-          <Skeleton key={i} className="h-10" />
+          <Skeleton key={i} className="h-11 rounded-full" />
         ))}
       </div>
     );
@@ -55,7 +55,7 @@ export function SlotPicker(props: SlotPickerProps) {
 
   if (!availability || availability.slots.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-sm border border-dashed px-4 py-8 text-center">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-sand-strong px-4 py-10 text-center">
         <CalendarX2 className="size-6 text-muted-foreground" aria-hidden />
         <p className="text-sm text-muted-foreground">
           {availability?.closed
@@ -81,9 +81,7 @@ export function SlotPicker(props: SlotPickerProps) {
         if (slots.length === 0) return null;
         return (
           <fieldset key={label}>
-            <legend className="mb-2 text-xs font-semibold tracking-[0.14em] text-pencil uppercase">
-              {label}
-            </legend>
+            <legend className="mb-2.5 text-sm font-medium text-stone">{label}</legend>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
               {slots.map((slot) => {
                 const selected = slot.startsAt === value;
@@ -94,8 +92,8 @@ export function SlotPicker(props: SlotPickerProps) {
                     aria-pressed={selected}
                     onClick={() => onChange(slot.startsAt)}
                     className={cn(
-                      'slip h-11 rounded-sm text-sm font-semibold text-letterhead transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-solid hover:border-stamp hover:text-stamp',
-                      selected && 'border-solid border-stamp bg-stamp-soft text-stamp',
+                      'h-11 rounded-full border border-sand-strong bg-card text-sm font-medium text-forest-deep tabular-nums transition-[transform,border-color,background-color,color] duration-200 ease-out hover:-translate-y-0.5 hover:border-forest',
+                      selected && 'border-forest bg-forest text-primary-foreground',
                     )}
                   >
                     {formatTime(slot.startsAt, timezone)}

@@ -1,107 +1,139 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ClippedPhoto } from '@/components/brand/clipped-photo';
+import { Clock } from 'lucide-react';
+import { ArchPhoto } from '@/components/brand/arch-photo';
 import { Logo } from '@/components/brand/logo';
 import { PublicChatLauncher } from '@/components/chat/public-chat-launcher';
 import { FeesAndHours } from '@/components/landing/fees-and-hours';
 import { HowItWorks } from '@/components/landing/how-it-works';
-import { Masthead } from '@/components/landing/masthead';
-import { NextSlips } from '@/components/landing/next-slips';
-import { RequestLine } from '@/components/landing/request-line';
+import { NextTimes } from '@/components/landing/next-times';
+import { RequestBox } from '@/components/landing/request-box';
+import { SiteHeader } from '@/components/landing/site-header';
 import { Button } from '@/components/ui/button';
+
+const settle = 'motion-safe:animate-[settle_900ms_cubic-bezier(.16,1,.3,1)_both]';
 
 export default function HomePage() {
   return (
-    <div className="min-h-dvh bg-desk sm:px-6 sm:py-6 lg:px-10 lg:py-10">
-      <main className="ruled sheet mx-auto max-w-[1280px] overflow-hidden sm:rounded-sm">
-        <Masthead />
+    <div className="min-h-dvh">
+      <SiteHeader />
 
-        {/* First sheet: write a request or tap a real free time */}
-        <section className="grid gap-16 px-5 pt-16 pb-16 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-14 lg:pt-16 lg:pb-24">
-          <div className="space-y-8 lg:col-span-7">
-            <h1 className="font-letterhead max-w-[13ch] text-[2.75rem] leading-[64px] text-letterhead-deep sm:text-6xl sm:leading-[64px] lg:text-[5.25rem] lg:leading-[96px]">
-              Book your visit in one message.
-            </h1>
-            <RequestLine />
-            <NextSlips />
+      <main>
+        <section className="mx-auto grid grid-cols-1 max-w-7xl gap-14 px-5 pt-8 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-14 lg:pb-28">
+          <div className="space-y-10 lg:col-span-7 lg:pt-10">
+            <div className={settle} style={{ animationDelay: '250ms' }}>
+              <h1 className="font-display max-w-[14ch] text-[2.85rem] leading-[1.02] text-forest-deep sm:text-6xl lg:text-[5rem]">
+                Book your visit in <em>one message.</em>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone">
+                Tell us what you need in your own words. We find a real free time at CareSlot Family
+                Clinic, and nothing is booked until you confirm.
+              </p>
+            </div>
+            <div className={settle} style={{ animationDelay: '400ms' }}>
+              <RequestBox />
+            </div>
+            <div className={settle} style={{ animationDelay: '550ms' }}>
+              <NextTimes />
+            </div>
           </div>
-          <div className="mx-auto w-full max-w-[22rem] pt-4 sm:max-w-sm lg:col-span-5 lg:mx-0 lg:max-w-none lg:pt-10 lg:pl-8">
-            <ClippedPhoto
+
+          <div className="mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none">
+            <ArchPhoto
               src="/images/doctor-writing.webp"
               alt="A doctor writes notes on a clipboard during a visit"
-              caption="written down properly, before you arrive"
               width={1000}
               height={1253}
+              sizes="(min-width: 1024px) 460px, 90vw"
               priority
-              sizes="(min-width: 1024px) 420px, 90vw"
-            />
+              reveal
+              className="aspect-4/5"
+            >
+              <figcaption className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm text-forest-deep shadow-soft backdrop-blur-sm">
+                <Clock className="size-4 text-clay" aria-hidden />
+                Mon–Fri 9–5 · Sat 10–2
+              </figcaption>
+            </ArchPhoto>
           </div>
         </section>
 
         <HowItWorks />
 
-        {/* Quiet passage: the waiting room nobody has to sit in */}
         <section
           aria-labelledby="queue-heading"
-          className="grid items-center gap-16 px-5 py-16 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-14 lg:py-24"
+          className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-28"
         >
-          <div className="mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none lg:pr-8">
-            <ClippedPhoto
+          <div className="overflow-hidden rounded-3xl shadow-lift lg:col-span-7">
+            <Image
               src="/images/waiting-room.webp"
-              alt="Empty rows of teal chairs in a bright clinic waiting area"
-              caption="the waiting room, mostly empty"
-              tilt="left"
+              alt="Empty rows of chairs in a bright clinic waiting area"
               width={1800}
               height={1200}
-              sizes="(min-width: 1024px) 560px, 90vw"
+              sizes="(min-width: 1024px) 700px, 100vw"
+              className="aspect-3/2 w-full object-cover"
             />
           </div>
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-4 lg:col-start-9">
             <h2
               id="queue-heading"
-              className="font-letterhead max-w-xl text-4xl leading-[48px] text-letterhead-deep sm:text-5xl sm:leading-[64px]"
+              className="font-display text-4xl leading-[1.08] text-forest-deep sm:text-5xl"
             >
-              Come at your time, not your token number.
+              Come at your time, <em>not your token number.</em>
             </h2>
-            <p className="mt-8 max-w-lg leading-8 text-pencil">
+            <p className="mt-6 text-lg leading-relaxed text-stone">
               Choose a free time before you leave home. Move or cancel it from your phone if your
               day changes.
             </p>
           </div>
         </section>
 
-        <FeesAndHours />
+        <div className="border-t border-sand">
+          <FeesAndHours />
+        </div>
+      </main>
 
-        <footer className="border-t-[3px] border-double border-letterhead px-5 pt-14 pb-10 sm:px-10 lg:px-14">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <footer className="bg-forest-deep text-primary-foreground">
+        <div className="mx-auto max-w-7xl px-5 pt-20 pb-10 sm:px-8">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="font-letterhead max-w-lg text-4xl leading-tight text-letterhead-deep sm:text-5xl">
-                Your next visit is one message away.
+              <p className="font-display max-w-xl text-4xl leading-[1.08] sm:text-5xl">
+                Your next visit is <em>one message away.</em>
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild size="lg">
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-ivory text-forest-deep shadow-none hover:bg-white"
+                >
                   <Link href="/signup">Book a visit</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-white/30 bg-transparent text-primary-foreground hover:border-white/60 hover:bg-white/5"
+                >
                   <Link href="/login">I have an account</Link>
                 </Button>
               </div>
             </div>
-            <p className="font-hand max-w-xs text-lg leading-snug text-ballpoint">
-              Trying the demo? Log in with demo@careslot.test and Demo@1234.
+            <p className="max-w-xs text-sm leading-relaxed text-white/75">
+              Trying the demo? Log in with <span className="text-white">demo@careslot.test</span>{' '}
+              and <span className="text-white">Demo@1234</span>.
             </p>
           </div>
-          <div className="mt-14 flex flex-col gap-3 border-t border-rule pt-6 text-xs text-pencil sm:flex-row sm:items-center sm:justify-between">
-            <Logo compact />
+          <div className="mt-16 flex flex-col gap-4 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+            <Logo compact light />
             <p>Times shown in Pakistan time · Fees in PKR</p>
             <p>
               Photos by Vitaly Gariev and Greg Rosenke on{' '}
-              <a href="https://unsplash.com" className="underline hover:text-letterhead">
+              <a href="https://unsplash.com" className="underline hover:text-white">
                 Unsplash
               </a>
             </p>
           </div>
-        </footer>
-      </main>
+        </div>
+      </footer>
       <PublicChatLauncher waitFor="request" />
     </div>
   );

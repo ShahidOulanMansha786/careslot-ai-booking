@@ -15,15 +15,13 @@ export default function NewAppointmentPage() {
       <div>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1 text-sm text-pencil hover:text-letterhead"
+          className="inline-flex items-center gap-1 text-sm text-stone hover:text-forest-deep"
         >
           <ArrowLeft className="size-4" aria-hidden />
           Back
         </Link>
-        <h1 className="font-letterhead mt-4 text-4xl text-letterhead-deep sm:text-5xl">
-          Book a visit
-        </h1>
-        <p className="mt-2 text-pencil">
+        <h1 className="font-display mt-4 text-4xl text-forest-deep sm:text-5xl">Book a visit</h1>
+        <p className="mt-2 text-stone">
           Pick a service and a free time. Times are in Pakistan time.
         </p>
       </div>

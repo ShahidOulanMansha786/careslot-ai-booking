@@ -30,8 +30,8 @@ export function AppHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b-[3px] border-double border-letterhead bg-paper/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-sand bg-ivory/90 backdrop-blur-md">
+      <div className="mx-auto flex h-18 max-w-6xl items-center gap-8 px-4 sm:px-6">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
           {NAV.map(({ href, label }) => {
@@ -42,8 +42,8 @@ export function AppHeader() {
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'rounded-md px-3 py-1.5 text-sm font-medium text-pencil transition-colors hover:text-letterhead',
-                  active && 'bg-primary-soft text-letterhead',
+                  'rounded-full px-4 py-2 text-sm font-medium text-stone transition-colors hover:text-forest-deep',
+                  active && 'bg-forest-soft text-forest-deep',
                 )}
               >
                 {label}
@@ -76,15 +76,15 @@ export function AppHeader() {
           </div>
         )}
       </div>
-      <nav aria-label="Main" className="flex gap-1 border-t px-4 py-2 sm:hidden">
+      <nav aria-label="Main" className="flex gap-1 border-t border-sand px-4 py-2 sm:hidden">
         {[...NAV, { href: '/appointments/new', label: 'Book' }].map(({ href, label }) => (
           <Link
             key={href}
             href={href}
             aria-current={pathname === href ? 'page' : undefined}
             className={cn(
-              'flex-1 rounded-md py-1.5 text-center text-sm font-medium text-muted-foreground',
-              pathname === href && 'bg-muted text-foreground',
+              'flex-1 rounded-full py-2 text-center text-sm font-medium text-stone',
+              pathname === href && 'bg-forest-soft text-forest-deep',
             )}
           >
             {label}

@@ -1,9 +1,8 @@
 'use client';
 
-import { CalendarClock, MessageSquare, X } from 'lucide-react';
+import { CalendarClock, Check, MessageSquare, X } from 'lucide-react';
 import { useState } from 'react';
 import type { Appointment } from '@careslot/shared';
-import { Stamp } from '@/components/brand/stamp';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { dateParts, formatDay, formatTime } from '@/lib/datetime';
@@ -13,7 +12,7 @@ import { RescheduleDialog } from './reschedule-dialog';
 
 const STATUS = {
   pending: { label: 'Pending', tone: 'muted' },
-  confirmed: { label: 'Confirmed', tone: 'success' }, // shown as the clinic stamp instead
+  confirmed: { label: 'Confirmed', tone: 'success' },
   completed: { label: 'Completed', tone: 'muted' },
   cancelled: { label: 'Cancelled', tone: 'destructive' },
 } as const;
@@ -31,38 +30,40 @@ export function AppointmentCard({
   const { day, month } = dateParts(appointment.startsAt, timezone);
   const status = STATUS[appointment.status];
   // Past visits come back as 'completed', so active status means it can still change
-  const confirmed = appointment.status === 'confirmed';
   const canChange = appointment.status === 'pending' || appointment.status === 'confirmed';
 
   return (
     <article
       className={cn(
-        'slip relative flex flex-col gap-4 rounded-sm p-4 sm:flex-row sm:items-center',
-        highlight && 'border-solid border-letterhead',
+        'flex flex-col gap-5 rounded-2xl border border-sand bg-card p-5 transition-shadow sm:flex-row sm:items-center',
+        highlight ? 'shadow-lift' : 'hover:shadow-soft',
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-4">
         <div
           className={cn(
-            'grid size-14 shrink-0 place-content-center rounded-sm text-center leading-none',
-            highlight ? 'bg-primary text-primary-foreground' : 'bg-primary-soft text-primary',
+            'grid size-16 shrink-0 place-content-center rounded-2xl text-center leading-none',
+            highlight ? 'bg-forest text-primary-foreground' : 'bg-linen text-forest-deep',
           )}
         >
-          <span className="text-lg font-semibold">{day}</span>
+          <span className="font-display text-2xl">{day}</span>
           <span className="mt-1 text-[11px] font-medium uppercase">{month}</span>
         </div>
-        <div className={cn('min-w-0', confirmed && 'max-sm:pr-16')}>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate font-medium">{appointment.service.name}</h3>
-            {!confirmed && <Badge tone={status.tone}>{status.label}</Badge>}
+            <h3 className="truncate font-medium text-forest-deep">{appointment.service.name}</h3>
+            <Badge tone={status.tone}>
+              {appointment.status === 'confirmed' && <Check className="size-3" aria-hidden />}
+              {status.label}
+            </Badge>
             {appointment.source === 'chat' && (
-              <Badge tone="primary">
+              <Badge tone="muted">
                 <MessageSquare className="size-3" aria-hidden />
                 Booked in chat
               </Badge>
             )}
           </div>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1.5 text-sm text-stone">
             {formatDay(appointment.startsAt, timezone)} ·{' '}
             <span className="whitespace-nowrap">
               {formatTime(appointment.startsAt, timezone)} –{' '}
@@ -70,19 +71,13 @@ export function AppointmentCard({
             </span>
           </p>
           {appointment.notes && (
-            <p className="mt-1 truncate text-xs text-muted-foreground">Note: {appointment.notes}</p>
+            <p className="mt-1 truncate text-xs text-stone">Note: {appointment.notes}</p>
           )}
         </div>
-        {confirmed && (
-          <Stamp
-            size={92}
-            className="max-sm:absolute max-sm:-top-5 max-sm:-right-2 sm:ml-auto sm:shrink-0"
-          />
-        )}
       </div>
 
       {canChange && (
-        <div className="flex gap-2 sm:shrink-0 sm:flex-col">
+        <div className="flex gap-2 sm:shrink-0">
           <Button
             variant="outline"
             size="sm"
@@ -95,7 +90,7 @@ export function AppointmentCard({
           <Button
             variant="ghost"
             size="sm"
-            className="flex-1 text-destructive sm:flex-none"
+            className="flex-1 text-destructive hover:bg-destructive-soft sm:flex-none"
             onClick={() => setDialog('cancel')}
           >
             <X aria-hidden />

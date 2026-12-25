@@ -1,40 +1,41 @@
 @import 'tailwindcss';
 
-/* The clinic letterhead: cool pad paper, blue ruling, letterhead teal,
-   ballpoint blue for the patient's words, violet stamp ink for confirmations. */
+/* Boutique clinic: warm ivory and linen, deep forest green, a little clay for what the patient chose. */
 :root {
-  --desk: #e8edf1;
-  --paper: #fbfcfe;
-  --rule: #d6e2ee;
-  --rule-strong: #b9cbdd;
-  --letterhead: #0f5257;
-  --letterhead-deep: #0a3a3e;
-  --letterhead-soft: #e2eeee;
-  --ballpoint: #1f3fbf;
-  --stamp: #5b3fa8;
-  --stamp-soft: #efeaf9;
-  --pencil: #5d6f75;
-  --ink: #142629;
+  --ivory: #faf7f2;
+  --linen: #f2ede5;
+  --sand: #e6dfd4;
+  --sand-strong: #d3c9ba;
+  --forest: #1f4a3d;
+  --forest-deep: #14342a;
+  --forest-soft: #e4ece7;
+  --sage: #6f8f7f;
+  --clay: #9a5a34;
+  --clay-soft: #f5e9df;
+  --ink: #1c2420;
+  --stone: #5f6862;
 
-  --background: var(--desk);
+  --background: var(--ivory);
   --foreground: var(--ink);
-  --card: var(--paper);
+  --card: #ffffff;
   --card-foreground: var(--ink);
-  --muted: #edf2f6;
-  --muted-foreground: var(--pencil);
-  --border: var(--rule);
-  --input: var(--rule-strong);
-  --ring: var(--ballpoint);
-  --primary: var(--letterhead);
-  --primary-hover: var(--letterhead-deep);
-  --primary-foreground: #fbfcfe;
-  --primary-soft: var(--letterhead-soft);
-  --destructive: #b4232c;
-  --destructive-soft: #fbecec;
-  --success: #17704b;
-  --success-soft: #e5f3ec;
-  --radius: 0.375rem;
-  --ruling: 32px;
+  --muted: var(--linen);
+  --muted-foreground: var(--stone);
+  --border: var(--sand);
+  --input: var(--sand-strong);
+  --ring: var(--forest);
+  --primary: var(--forest);
+  --primary-hover: var(--forest-deep);
+  --primary-foreground: #fbf9f5;
+  --primary-soft: var(--forest-soft);
+  --destructive: #b3261e;
+  --destructive-soft: #fbeceb;
+  --success: var(--forest);
+  --success-soft: var(--forest-soft);
+  --radius: 0.875rem;
+
+  --shadow-soft: 0 1px 2px rgb(28 36 32 / 0.04), 0 8px 24px -12px rgb(28 36 32 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(28 36 32 / 0.04), 0 24px 48px -20px rgb(20 52 42 / 0.28);
 }
 
 @theme inline {
@@ -55,23 +56,29 @@
   --color-destructive-soft: var(--destructive-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
-  --color-paper: var(--paper);
-  --color-desk: var(--desk);
-  --color-rule: var(--rule);
-  --color-letterhead: var(--letterhead);
-  --color-letterhead-deep: var(--letterhead-deep);
-  --color-ballpoint: var(--ballpoint);
-  --color-stamp: var(--stamp);
-  --color-stamp-soft: var(--stamp-soft);
-  --color-pencil: var(--pencil);
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
-  --radius-xl: calc(var(--radius) + 6px);
+  --color-ivory: var(--ivory);
+  --color-linen: var(--linen);
+  --color-sand: var(--sand);
+  --color-sand-strong: var(--sand-strong);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-soft: var(--forest-soft);
+  --color-sage: var(--sage);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-letterhead: var(--font-gloock);
-  --font-hand: var(--font-kalam);
+  --font-display: var(--font-newsreader);
 }
 
 @layer base {
@@ -79,97 +86,99 @@
     @apply border-border;
   }
   html {
-    scrollbar-color: var(--rule-strong) var(--desk);
+    scrollbar-color: var(--sand-strong) var(--ivory);
   }
   body {
     @apply bg-background font-sans text-foreground;
-    caret-color: var(--ballpoint);
-    font-feature-settings: 'ss01', 'cv11';
+    caret-color: var(--forest);
   }
   ::selection {
-    background: color-mix(in oklab, var(--stamp) 22%, transparent);
-    color: var(--ink);
+    background: var(--clay-soft);
+    color: var(--forest-deep);
   }
   :focus-visible {
     @apply outline-none;
     box-shadow:
-      0 0 0 2px var(--paper),
-      0 0 0 4px var(--ballpoint);
+      0 0 0 2px var(--ivory),
+      0 0 0 4px var(--forest);
   }
   a {
     text-underline-offset: 0.22em;
   }
   input::placeholder,
   textarea::placeholder {
-    color: color-mix(in oklab, var(--pencil) 85%, transparent);
+    color: var(--stone);
+    opacity: 0.85;
   }
-}
-
-@layer components {
-  /* Pad ruling: one pitch for the whole sheet */
-  .ruled {
-    background-color: var(--paper);
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0 calc(var(--ruling) - 1px),
-      var(--rule) calc(var(--ruling) - 1px) var(--ruling)
-    );
-  }
-  .sheet {
-    background-color: var(--paper);
-    box-shadow:
-      0 1px 0 rgb(15 82 87 / 0.04),
-      0 18px 40px -18px rgb(10 58 62 / 0.22);
-  }
-  /* The letterhead's printed double rule */
-  .double-rule {
-    border-bottom: 3px double var(--letterhead);
-  }
-  .font-letterhead {
-    font-family: var(--font-letterhead);
-    font-weight: 400;
-    letter-spacing: -0.005em;
-  }
-  .font-hand {
-    font-family: var(--font-hand);
-  }
-  /* Tear-off slip: identical editions, only the ink changes with state */
-  .slip {
-    position: relative;
-    background: #fff;
-    border: 1.5px dashed color-mix(in oklab, var(--letterhead) 55%, transparent);
+  table,
+  time {
     font-variant-numeric: tabular-nums;
   }
 }
 
-@keyframes stamp-press {
-  0% {
-    opacity: 0;
-    transform: scale(1.45) rotate(var(--stamp-from, -24deg));
-    filter: blur(3px);
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 450;
+    letter-spacing: -0.018em;
   }
-  55% {
-    opacity: 1;
-    transform: scale(0.94) rotate(var(--stamp-rest, -11deg));
-    filter: blur(0);
-  }
-  72% {
-    transform: scale(1.03) rotate(var(--stamp-rest, -11deg));
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(var(--stamp-rest, -11deg));
+  /* The clinic's arch: doorways and windows, used for photos and the mark */
+  .arch {
+    border-radius: 999px 999px var(--radius-2xl) var(--radius-2xl);
   }
 }
 
-@keyframes ink-bloom {
+/* The one entrance moment: the hero arch opens, the words settle */
+@keyframes arch-open {
   from {
-    opacity: 0.55;
+    clip-path: inset(100% 0 0 0 round 999px 999px 22px 22px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px 22px 22px);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes seal-in {
+  from {
+    opacity: 0;
     transform: scale(0.6);
   }
   to {
-    opacity: 0;
-    transform: scale(1.5);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
   }
 }
 
@@ -180,15 +189,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@keyframes ink-dot {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  40% {
-    opacity: 1;
   }
 }

@@ -103,7 +103,7 @@ export function BookingForm({
   const nextOpenDay = openDays.find((d) => selectedDate && d.date > selectedDate)?.date;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <Step number={1} title="Choose a service">
         <ServicePicker
           services={clinic.data.services}
@@ -157,7 +157,7 @@ export function BookingForm({
         />
       </div>
 
-      <div className="sticky bottom-0 -mx-4 border-t bg-card/95 px-4 py-4 backdrop-blur sm:static sm:mx-0 sm:rounded-sm sm:border sm:px-5">
+      <div className="sticky bottom-0 -mx-4 border-t border-sand bg-card/95 px-4 py-4 backdrop-blur-md sm:static sm:mx-0 sm:rounded-2xl sm:border sm:px-6 sm:py-5 sm:shadow-soft">
         {error && <Alert className="mb-3">{error}</Alert>}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm" aria-live="polite">
@@ -201,8 +201,8 @@ function Step({
 }) {
   return (
     <section inert={disabled} className={disabled ? 'opacity-50' : undefined}>
-      <h2 className="font-letterhead mb-4 flex items-center gap-3 text-2xl text-letterhead-deep">
-        <span className="grid size-6 place-items-center rounded-full bg-primary-soft text-xs font-semibold text-primary">
+      <h2 className="font-display mb-5 flex items-center gap-3 text-2xl text-forest-deep">
+        <span className="grid size-7 place-items-center rounded-full bg-forest-soft font-sans text-xs font-semibold text-forest">
           {number}
         </span>
         {title}

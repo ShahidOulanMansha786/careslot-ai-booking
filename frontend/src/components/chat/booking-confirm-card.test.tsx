@@ -60,7 +60,7 @@ describe('BookingConfirmCard', () => {
   it('shows the stamp instead of buttons once booked', () => {
     render(<BookingConfirmCard {...props} booked />);
     expect(screen.getByRole('status')).toHaveTextContent('Booked');
-    expect(screen.getByRole('img', { name: 'CONFIRMED' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Confirmed' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Confirm' })).not.toBeInTheDocument();
   });
 

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
-import { Monogram } from '@/components/brand/logo';
+import { Mark } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/use-session';
 import { cn } from '@/lib/utils';
@@ -35,15 +35,15 @@ export function PublicChatLauncher({ waitFor }: { waitFor?: string }) {
         role="dialog"
         aria-label="Booking assistant"
         className={cn(
-          'w-[calc(100vw-2rem)] origin-bottom-right rounded-sm border bg-card p-5 shadow-xl transition-[opacity,transform] duration-200 sm:w-80',
+          'w-[calc(100vw-2rem)] origin-bottom-right rounded-3xl border border-sand bg-card p-5 shadow-lift transition-[opacity,transform] duration-200 sm:w-80',
           open ? 'scale-100 opacity-100' : 'pointer-events-none invisible scale-95 opacity-0',
         )}
       >
         <div className="flex items-start gap-3">
-          <Monogram className="size-9 text-letterhead" />
+          <Mark className="size-10" />
           <div className="flex-1">
             <p className="font-medium">Hi! I can book your visit.</p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-sm text-stone">
               {session
                 ? 'Your chat is waiting in your dashboard.'
                 : 'Log in or create a free account so I can save your booking.'}
@@ -80,7 +80,7 @@ export function PublicChatLauncher({ waitFor }: { waitFor?: string }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? 'Close chat' : 'Chat with the booking assistant'}
-        className="grid size-12 place-items-center sm:size-14 rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 hover:bg-primary-hover"
+        className="grid size-12 place-items-center sm:size-14 rounded-full bg-primary text-primary-foreground shadow-lift transition-transform hover:scale-105 hover:bg-primary-hover"
       >
         <MessageCircle className="size-6" aria-hidden />
       </button>

@@ -19,7 +19,7 @@ test('landing page shows real free times and asks visitors to sign up', async ({
     page.getByRole('heading', { name: 'Book your visit in one message.' }),
   ).toBeVisible();
 
-  const slip = page.locator('section[aria-labelledby="next-free"] button.slip').first();
+  const slip = page.getByRole('group', { name: 'Free times' }).getByRole('button').first();
   await expect(slip).toBeVisible();
   await slip.click();
   await expect(page).toHaveURL(/\/signup\?next=.*appointments%2Fnew/);

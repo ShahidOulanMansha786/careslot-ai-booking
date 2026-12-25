@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BookingDraftData } from '@careslot/shared';
 import { CalendarPlus, Loader2, SquarePen, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { Monogram } from '@/components/brand/logo';
+import { Mark } from '@/components/brand/logo';
 import { BookingForm, type BookingDraft } from '@/components/booking/booking-form';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -70,14 +70,17 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
   return (
     <section
       aria-label="Chat with the booking assistant"
-      className={cn('flex min-h-0 flex-col overflow-hidden rounded-sm border bg-card', className)}
+      className={cn(
+        'flex min-h-0 flex-col overflow-hidden rounded-3xl border border-sand bg-ivory shadow-soft',
+        className,
+      )}
     >
-      <header className="flex items-center gap-3 border-b px-4 py-3">
-        <Monogram className="size-9 text-letterhead" />
+      <header className="flex items-center gap-3 border-b border-sand bg-card px-5 py-4">
+        <Mark className="size-10" />
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold">Booking assistant</h2>
+          <h2 className="font-display text-lg leading-tight text-forest-deep">Booking assistant</h2>
           {connection === 'online' ? (
-            <p className="text-xs text-pencil">CareSlot Family Clinic</p>
+            <p className="text-xs text-stone">CareSlot Family Clinic</p>
           ) : (
             <ConnectionBadge connection={connection} />
           )}
@@ -148,7 +151,7 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
                     key={q}
                     type="button"
                     onClick={() => send(q)}
-                    className="rounded-full border border-primary/30 bg-primary-soft/50 px-3 py-1.5 text-left text-sm text-primary transition-colors hover:bg-primary-soft"
+                    className="rounded-full border border-sand-strong bg-card px-3.5 py-2 text-left text-sm text-forest-deep transition-colors hover:border-forest/40 hover:bg-forest-soft"
                   >
                     {q}
                   </button>
@@ -159,13 +162,13 @@ export function ChatPanel({ className, onClose }: { className?: string; onClose?
         )}
       </div>
 
-      <footer className="space-y-2 border-t p-3">
+      <footer className="space-y-2 border-t border-sand bg-card p-3 sm:p-4">
         {sendError && <Alert className="py-2 text-xs">{sendError}</Alert>}
         <Composer disabled={state.status !== 'ready'} onSend={send} />
         <button
           type="button"
           onClick={() => openForm()}
-          className="inline-flex items-center gap-1.5 px-1 text-xs text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 px-1 text-xs text-stone hover:text-forest-deep"
         >
           <CalendarPlus className="size-3.5" aria-hidden />
           Prefer a form? Book without chatting

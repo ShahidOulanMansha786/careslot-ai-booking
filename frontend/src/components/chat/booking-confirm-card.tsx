@@ -2,7 +2,7 @@
 
 import { CalendarCheck2, Clock, Pencil } from 'lucide-react';
 import type { BookingDraftData } from '@careslot/shared';
-import { Stamp } from '@/components/brand/stamp';
+import { ConfirmedSeal } from '@/components/brand/seal';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useClinic, useCreateAppointment } from '@/hooks/use-appointments';
@@ -45,12 +45,12 @@ export function BookingConfirmCard({
     });
 
   return (
-    <div className="relative w-full max-w-xs overflow-hidden rounded-sm border border-rule bg-white p-3.5 shadow-[0_12px_24px_-18px_rgb(10_58_62/0.55)]">
-      <p className="flex items-center gap-2 text-sm font-medium">
-        <CalendarCheck2 className="size-4 text-primary" aria-hidden />
+    <div className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-sand bg-card p-4 shadow-soft">
+      <p className="flex items-center gap-2 font-medium text-forest-deep">
+        <CalendarCheck2 className="size-4 text-clay" aria-hidden />
         {draft.serviceName ?? service?.name}
       </p>
-      <dl className="mt-2 space-y-1 text-sm text-muted-foreground">
+      <dl className="mt-2 space-y-1 text-sm text-stone">
         <div className="flex items-center gap-2">
           <dt className="sr-only">When</dt>
           <Clock className="size-3.5" aria-hidden />
@@ -77,9 +77,9 @@ export function BookingConfirmCard({
       )}
 
       {done ? (
-        <div className="mt-2 flex items-center justify-between" role="status">
-          <p className="text-sm font-medium text-success">Booked</p>
-          <Stamp animate={create.isSuccess} size={84} />
+        <div className="mt-3 flex items-center justify-between" role="status">
+          <p className="text-sm font-medium text-forest">Booked. See you then.</p>
+          <ConfirmedSeal animate={create.isSuccess} />
         </div>
       ) : active ? (
         <div className="mt-3 flex gap-2">

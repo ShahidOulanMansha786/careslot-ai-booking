@@ -49,12 +49,12 @@ export function Composer({ disabled, onSend }: Props) {
           }
         }}
         placeholder="Type your request…"
-        className="field-sizing-content max-h-32 min-h-10 flex-1 resize-none rounded-sm border border-input bg-card px-3.5 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:border-ring"
+        className="field-sizing-content max-h-32 min-h-10 flex-1 resize-none rounded-2xl border border-sand-strong bg-ivory px-4 py-2.5 text-sm transition-colors focus-visible:border-forest focus-visible:bg-card"
       />
       <Button
         type="submit"
         size="icon"
-        className="size-10 rounded-sm"
+        className="size-10"
         disabled={!trimmed || disabled}
         aria-label="Send"
       >

@@ -13,7 +13,7 @@ export function Alert({ variant = 'error', children, className }: AlertProps) {
     <div
       role={variant === 'error' ? 'alert' : 'status'}
       className={cn(
-        'flex items-start gap-2 rounded-md px-3 py-2.5 text-sm',
+        'flex items-start gap-2 rounded-xl px-3.5 py-3 text-sm',
         variant === 'error'
           ? 'bg-destructive-soft text-destructive'
           : 'bg-success-soft text-success',

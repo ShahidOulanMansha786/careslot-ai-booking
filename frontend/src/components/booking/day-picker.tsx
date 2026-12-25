@@ -31,17 +31,16 @@ export function DayPicker({ timezone, hours, value, onChange, days = 14 }: DayPi
             disabled={closed}
             onClick={() => onChange(d.date)}
             className={cn(
-              'slip flex h-16 w-18 shrink-0 snap-start flex-col items-center justify-center rounded-sm px-2 text-sm text-letterhead transition-[border-color,background-color] duration-200 hover:border-solid hover:border-stamp',
-              selected && 'border-solid border-stamp bg-stamp-soft text-stamp',
-              closed &&
-                'cursor-not-allowed opacity-45 hover:border-dashed hover:border-[color:var(--rule-strong)]',
+              'flex h-18 w-19 shrink-0 snap-start flex-col items-center justify-center rounded-2xl border border-sand bg-card px-2 text-sm text-forest-deep transition-[border-color,background-color,color] duration-200 hover:border-forest/40',
+              selected && 'border-forest bg-forest text-primary-foreground hover:border-forest',
+              closed && 'cursor-not-allowed bg-transparent opacity-50 hover:border-sand',
             )}
           >
-            <span className={cn('text-xs', selected ? 'text-stamp' : 'text-muted-foreground')}>
+            <span className={cn('text-xs', selected ? 'text-primary-foreground/80' : 'text-stone')}>
               {d.weekdayLabel}
             </span>
-            <span className="mt-0.5 font-medium">{d.dayLabel}</span>
-            {closed && <span className="mt-0.5 text-[10px] uppercase tracking-wide">Closed</span>}
+            <span className="mt-0.5 font-medium tabular-nums">{d.dayLabel}</span>
+            {closed && <span className="mt-0.5 text-[11px]">Closed</span>}
           </button>
         );
       })}

@@ -2,7 +2,7 @@
 
 import { AlertCircle, CalendarPlus, CheckCircle2, RotateCw } from 'lucide-react';
 import type { BookingDraftData } from '@careslot/shared';
-import { Monogram } from '@/components/brand/logo';
+import { Mark } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { formatTime } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
@@ -22,7 +22,7 @@ interface Props {
 }
 
 const chip =
-  'rounded-full border border-primary/30 bg-card px-3 py-1.5 text-sm text-primary transition-colors hover:bg-primary-soft disabled:pointer-events-none disabled:opacity-50';
+  'rounded-full border border-sand-strong bg-card px-3.5 py-1.5 text-sm font-medium text-forest-deep tabular-nums transition-colors hover:border-forest hover:bg-forest hover:text-primary-foreground disabled:pointer-events-none disabled:opacity-50';
 
 export function MessageBubble(props: Props) {
   const { message, timezone, chatSessionId, active, booked, onRetry, onSend, onOpenForm } = props;
@@ -32,20 +32,25 @@ export function MessageBubble(props: Props) {
 
   return (
     <li className={cn('flex gap-2', mine ? 'justify-end' : 'justify-start')}>
-      {!mine && <Monogram className="mt-0.5 size-7 text-letterhead" />}
+      {!mine && <Mark className="mt-0.5 size-8" />}
       <div className={cn('flex max-w-[85%] flex-col gap-2', mine && 'items-end')}>
         <div
           className={cn(
-            'rounded-2xl px-3.5 py-2 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap',
-            mine ? 'rounded-br-md bg-ballpoint text-white' : 'rounded-bl-md bg-muted',
+            'rounded-2xl px-4 py-2.5 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap',
+            mine
+              ? 'rounded-br-md bg-forest text-primary-foreground'
+              : 'rounded-bl-md border border-sand bg-card',
             message.delivery === 'sending' && 'opacity-70',
             message.delivery === 'failed' && 'bg-destructive-soft text-destructive',
-            meta.appointmentId && 'bg-stamp-soft text-foreground',
+            meta.appointmentId && 'border-forest/20 bg-forest-soft text-forest-deep',
           )}
         >
           <span className="sr-only">{mine ? 'You said: ' : 'Assistant said: '}</span>
           {meta.appointmentId && (
-            <CheckCircle2 className="mr-1.5 inline size-4 -translate-y-px text-stamp" aria-hidden />
+            <CheckCircle2
+              className="mr-1.5 inline size-4 -translate-y-px text-forest"
+              aria-hidden
+            />
           )}
           {message.content}
         </div>
@@ -108,7 +113,7 @@ export function MessageBubble(props: Props) {
           </Button>
         )}
 
-        <span className="px-1 text-[11px] text-muted-foreground">
+        <span className="px-1 text-[11px] text-stone">
           {message.delivery === 'sending' && 'Sending…'}
           {message.delivery === 'failed' && (
             <span className="inline-flex items-center gap-1 text-destructive">
