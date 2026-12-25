@@ -62,15 +62,18 @@ All errors have the same shape:
 ## 4. Frontend design
 
 ```
-frontend/
-  app/                 pages: /, /login, /signup, /dashboard, /appointments, /appointments/new
-  components/chat/     ChatWidget, MessageList, Composer, TypingIndicator,
-                       BookingConfirmCard, SlotPicker, InlineBookingForm
-  components/appointments/
-  components/ui/       shadcn/ui parts
-  lib/api-client.ts    typed fetch, sends cookie, turns errors into one shape
-  lib/socket.ts        Socket.IO client + reconnect
-  hooks/               useAuth, useChat, useAppointments
+frontend/src/
+  app/                     pages: /, /login, /signup, /dashboard, /appointments, /appointments/new
+  components/landing/      header, request box, next free times, how it works, fees and hours
+  components/chat/         ChatProvider, ChatPanel, ChatWidget, MessageBubble, Composer,
+                           TypingIndicator, BookingConfirmCard
+  components/booking/      BookingForm, ServicePicker, DayPicker, SlotPicker
+  components/appointments/ list, card, reschedule and cancel dialogs
+  components/brand/        logo mark, arch photo frame, confirmed seal
+  components/ui/           buttons, inputs, dialog and other small parts (Radix based)
+  lib/api.ts               typed fetch, sends the cookie, turns errors into one shape
+  lib/socket.ts            Socket.IO client with reconnect
+  hooks/                   useSession, useAppointments, usePublic (TanStack Query)
 ```
 
 | Kind of state                                         | Tool                                 |
@@ -78,7 +81,7 @@ frontend/
 | Server data (appointments, services, user)            | TanStack Query                       |
 | Chat conversation (messages, typing, draft, fallback) | `useReducer` in `ChatProvider`       |
 | Forms                                                 | react-hook-form + shared zod schemas |
-| Socket connection                                     | `SocketProvider` (React context)     |
+| Socket connection                                     | Opened and owned by `ChatProvider`   |
 
 ## 5. Main flows
 
@@ -145,7 +148,9 @@ The REST message endpoint and the socket event use **the same chat service**, so
 
 ![Deployment](diagrams/deployment.png)
 
-- Public address: `<server-ip>.sslip.io`. Caddy gets a free Let's Encrypt certificate.
+- Live at https://careslot.duckdns.org (a free DuckDNS name). Caddy gets and renews a Let's Encrypt certificate by itself.
+- Caddy sends `/api` and `/socket.io` to Express and everything else to Next.js, so the browser sees one origin and the session cookie stays first-party.
+- Images are built on the server itself (ARM64), with `docker compose -f docker-compose.prod.yml --profile caddy up -d --build`.
 - Only ports 80 and 443 are open. PostgreSQL is not public.
 - Database migrations run on each deploy, before the API starts.
 - Secrets live in a `.env` file on the server only.
