@@ -133,7 +133,8 @@ async function smoothScroll(page, y, ms) {
 }
 
 // ---- Desktop: landing, chat booking, form booking ----
-{
+// ONLY=mobile re-records just the phone part and keeps the desktop take
+if (process.env.ONLY !== 'mobile') {
   const { page, mark, finish } = await session('desktop', {
     viewport: { width: 1920, height: 1080 },
     videoSize: { width: 1920, height: 1080 },
@@ -231,8 +232,8 @@ async function smoothScroll(page, y, ms) {
 {
   const { page, mark, finish } = await session('mobile', {
     ...devices['iPhone 13'],
-    deviceScaleFactor: 2,
-    videoSize: { width: 780, height: 1688 },
+    // Playwright pads rather than scales, so the video must match the viewport
+    videoSize: { width: 390, height: 844 },
   });
   await page.goto(BASE);
   await page.getByRole('group', { name: 'Free times' }).getByRole('button').first().waitFor();
