@@ -1,0 +1,20 @@
+# Site block to add to a Caddy that already runs on the server (host network).
+# Replace the address with your own.
+141-147-39-122.sslip.io {
+	encode zstd gzip
+
+	@backend path /api/* /socket.io/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:4100
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3100
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

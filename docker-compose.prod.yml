@@ -1,5 +1,7 @@
 # Production stack: docker compose -f docker-compose.prod.yml up -d --build
 # Values come from .env next to this file (see .env.production.example).
+# API and web listen on localhost only, for a Caddy that already runs on the server.
+# On a server with free ports 80/443, add --profile caddy to run the bundled Caddy too.
 name: careslot
 
 x-logging: &logging
@@ -49,6 +51,8 @@ services:
     environment: *api-env
     depends_on:
       migrate: { condition: service_completed_successfully }
+    ports:
+      - '127.0.0.1:${API_PORT:-4100}:4000'
     healthcheck:
       test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4000/api/v1/healthz']
       interval: 15s
@@ -59,10 +63,13 @@ services:
     build: { context: ., dockerfile: frontend/Dockerfile }
     restart: unless-stopped
     depends_on: [api]
+    ports:
+      - '127.0.0.1:${WEB_PORT:-3100}:3000'
     logging: *logging
 
   caddy:
     image: caddy:2-alpine
+    profiles: [caddy]
     restart: unless-stopped
     ports:
       - '80:80'
