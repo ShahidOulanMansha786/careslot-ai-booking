@@ -1,0 +1,83 @@
+# Production stack: docker compose -f docker-compose.prod.yml up -d --build
+# Values come from .env next to this file (see .env.production.example).
+name: careslot
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '3'
+
+x-api-env: &api-env
+  NODE_ENV: production
+  DATABASE_URL: postgres://careslot:${POSTGRES_PASSWORD:?}@db:5432/careslot
+  JWT_SECRET: ${JWT_SECRET:?}
+  CLIENT_ORIGIN: https://${SITE_ADDRESS:?}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+  LOG_LEVEL: info
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: careslot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: careslot
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U careslot']
+      interval: 5s
+      retries: 10
+    logging: *logging
+
+  # Runs once on every deploy: new migrations, then the demo data (safe to repeat)
+  migrate:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    image: careslot-api
+    command: sh -c "node dist/db/cli.js migrate && node dist/db/cli.js seed"
+    environment: *api-env
+    depends_on:
+      db: { condition: service_healthy }
+    logging: *logging
+
+  api:
+    image: careslot-api
+    restart: unless-stopped
+    environment: *api-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4000/api/v1/healthz']
+      interval: 15s
+      retries: 5
+    logging: *logging
+
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    restart: unless-stopped
+    depends_on: [api]
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web, api]
+    logging: *logging
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
