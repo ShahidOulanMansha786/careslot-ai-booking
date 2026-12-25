@@ -170,7 +170,7 @@ async function smoothScroll(page, y, ms) {
   await page.waitForURL(/\/signup/);
   await page.getByLabel('Full name').waitFor();
   await page.waitForTimeout(700);
-  await mark('signup-page', page.locator('main form'));
+  await mark('signup-page', page.locator('form:has(#fullName)'));
   await type(page, mark, 'name', page.getByLabel('Full name'), 'Ayesha Khan');
   await type(page, mark, 'email', page.getByLabel('Email'), EMAIL);
   await type(page, mark, 'password', page.getByLabel('Password', { exact: true }), 'Careslot@2026');
