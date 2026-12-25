@@ -40,10 +40,10 @@ export default function HomePage() {
 
           <div className="mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none">
             <ArchPhoto
-              src="/images/doctor-writing.webp"
-              alt="A doctor writes notes on a clipboard during a visit"
+              src="/images/doctor-smiling.webp"
+              alt="A smiling doctor in a white coat with a stethoscope"
               width={1000}
-              height={1253}
+              height={1250}
               sizes="(min-width: 1024px) 460px, 90vw"
               priority
               reveal

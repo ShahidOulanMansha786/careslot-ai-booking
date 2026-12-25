@@ -16,10 +16,10 @@ export function AuthShell({
         <Logo />
         <div className="mx-auto w-full max-w-md">
           <ArchPhoto
-            src="/images/doctor-writing.webp"
-            alt="A doctor writes notes on a clipboard"
+            src="/images/doctor-smiling.webp"
+            alt="A smiling doctor in a white coat with a stethoscope"
             width={1000}
-            height={1253}
+            height={1250}
             sizes="28rem"
             priority
             className="aspect-4/5 max-h-[56vh]"
