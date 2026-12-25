@@ -26,7 +26,7 @@ export function RequestBox() {
       <label htmlFor="request" className="text-sm font-medium text-forest-deep">
         What do you need?
       </label>
-      <div className="mt-2 flex items-center gap-2 rounded-full border border-sand-strong bg-card p-1.5 pl-5 shadow-soft transition-[border-color,box-shadow] focus-within:border-forest/50 focus-within:shadow-lift">
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-sand-strong bg-card p-1.5 pl-5 shadow-soft transition-[border-color,box-shadow] duration-200 focus-within:border-forest focus-within:shadow-[0_0_0_4px_rgb(31_74_61/0.12),var(--shadow-lift)]">
         <Sparkles className="size-4 shrink-0 text-clay" aria-hidden />
         <input
           id="request"
@@ -35,7 +35,8 @@ export function RequestBox() {
           maxLength={500}
           autoComplete="off"
           placeholder="A checkup tomorrow morning"
-          className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none"
+          // The pill shows the focus, so the field itself draws no ring
+          className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none focus-visible:shadow-none"
         />
         <button
           type="submit"
