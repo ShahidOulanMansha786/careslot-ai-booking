@@ -11,7 +11,7 @@ AI-assisted appointment booking for a clinic. Patients write what they need in t
 
 A 65 second walkthrough of the live app: landing page, booking by chat, confirming, the dashboard, booking by form and the phone layout.
 
-Video goes here.
+https://drive.google.com/file/d/1dme3vvSy7n6e54JZmwJYMLwKJLTDt2Ty/view?usp=sharing
 
 ## What it does
 
